@@ -1,0 +1,2355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modul 1: Berpikir Komputasional dan Sistem Komputer (2026/2027)</title>
+<style>
+
+:root {
+  --bg: #FAF9F6;
+  --surface: #FFFFFF;
+  --surface-soft: #F4F2EC;
+  --border: #E5E2DC;
+  --border-strong: #D3CFC5;
+  --ink: #1F2937;
+  --ink-soft: #4B5563;
+  --muted: #6B7280;
+  --accent: #0F766E;
+  --accent-dark: #115E59;
+  --accent-soft: #F0FDFA;
+  --accent-tint: #CCFBF1;
+  --warn-bg: #FEF3C7;
+  --warn-ink: #92400E;
+  --warn-border: #FDE68A;
+  --ok: #16A34A;
+  --ok-soft: #F0FDF4;
+  --ok-border: #BBF7D0;
+  --danger: #DC2626;
+  --danger-soft: #FEF2F2;
+  --danger-border: #FECACA;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 16px rgba(15, 23, 42, 0.03);
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Header & Sticky 5-Tab Nav */
+.site-header {
+  background: rgba(250, 249, 246, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.header-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.brand-title {
+  font-size: 15px; font-weight: 700; color: var(--ink);
+  letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.brand-meta { font-size: 12px; color: var(--muted); }
+.nav-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+.nav-tab {
+  appearance: none; border: 1px solid transparent; background: transparent;
+  color: var(--ink-soft); font: inherit; font-size: 14px; font-weight: 500;
+  padding: 7px 14px; border-radius: 999px; cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.nav-tab:hover { background: var(--surface-soft); color: var(--ink); }
+.nav-tab.active { background: var(--accent); color: #FFFFFF; }
+
+/* Main Container */
+.container { max-width: 960px; margin: 0 auto; padding: 28px 20px 64px; }
+.page[hidden] { display: none !important; }
+
+/* Cards & Typography */
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 26px 28px; margin-bottom: 22px;
+  box-shadow: var(--shadow);
+}
+.hero {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 18px; padding: 34px 32px; margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 600; color: var(--accent-dark);
+  background: var(--accent-soft); border: 1px solid var(--accent-tint);
+  padding: 4px 12px; border-radius: 999px; margin-bottom: 14px;
+}
+h1 { font-size: clamp(25px, 3.6vw, 33px); line-height: 1.22; letter-spacing: -0.025em; margin: 0 0 12px; color: var(--ink); }
+h2 { font-size: 22px; line-height: 1.3; letter-spacing: -0.015em; margin: 0 0 8px; color: var(--ink); }
+h3 { font-size: 17px; line-height: 1.35; margin: 20px 0 8px; color: var(--ink); }
+h3:first-child { margin-top: 0; }
+h4 { font-size: 15px; margin: 0 0 6px; color: var(--ink); }
+p { margin: 0 0 12px; color: var(--ink-soft); }
+p:last-child { margin-bottom: 0; }
+.lead { font-size: 16.5px; color: var(--ink-soft); max-width: 68ch; }
+.muted { color: var(--muted); font-size: 14px; }
+.small { font-size: 13px; color: var(--muted); }
+.tag-pengayaan {
+  display: inline-block; font-size: 11px; font-weight: 600;
+  color: var(--warn-ink); background: var(--warn-bg); border: 1px solid var(--warn-border);
+  padding: 2px 8px; border-radius: 999px; vertical-align: middle; margin-left: 6px;
+}
+.tag-inti {
+  display: inline-block; font-size: 11px; font-weight: 600;
+  color: var(--accent-dark); background: var(--accent-soft); border: 1px solid var(--accent-tint);
+  padding: 2px 8px; border-radius: 999px; vertical-align: middle;
+}
+.sec-badge {
+  display: inline-block; font-size: 11px; font-weight: 700;
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px;
+}
+
+/* Grids */
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+.mini-card {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 15px 16px;
+}
+.mini-card h4 { font-size: 14.5px; color: var(--ink); margin-bottom: 4px; }
+.mini-card p { font-size: 14px; margin: 0; }
+
+/* Callouts & Inline Analogy Note */
+.analogi-note {
+  margin: 12px 0; padding: 10px 14px; border-left: 3px solid var(--accent);
+  background: var(--accent-soft); border-radius: 0 8px 8px 0;
+  font-size: 14px; color: var(--ink-soft);
+}
+.analogi-note b { color: var(--accent-dark); font-weight: 600; }
+
+.info-callout {
+  margin: 14px 0; padding: 13px 16px; border-left: 3px solid var(--accent);
+  background: var(--accent-soft); border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 14.5px; color: var(--ink);
+}
+.warn-callout {
+  margin: 14px 0; padding: 13px 16px; border-left: 3px solid #D97706;
+  background: #FFFBEB; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 14.5px; color: #78350F;
+}
+
+/* Tables (tanpa kolom Analogi) */
+.table-wrap {
+  overflow-x: auto; margin: 14px 0;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+}
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; background: var(--surface); }
+thead th {
+  text-align: left; font-weight: 600; font-size: 13px; color: var(--ink);
+  background: var(--surface-soft); padding: 10px 14px; border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+tbody td {
+  padding: 10px 14px; border-bottom: 1px solid var(--border);
+  color: var(--ink-soft); vertical-align: top;
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody td:first-child { color: var(--ink); font-weight: 500; }
+
+/* Code / Pseudocode */
+pre.code {
+  font-family: var(--mono); font-size: 13.5px; line-height: 1.65;
+  background: #1E293B; color: #E2E8F0; padding: 15px 18px;
+  border-radius: var(--radius-sm); overflow-x: auto; margin: 10px 0 12px;
+}
+code {
+  font-family: var(--mono); font-size: 0.88em;
+  background: var(--surface-soft); border: 1px solid var(--border);
+  padding: 1px 5px; border-radius: 5px; color: var(--accent-dark);
+}
+pre.code code { background: none; border: none; padding: 0; color: inherit; }
+
+/* Flowchart mini SVG strip */
+.flow-strip {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px; margin: 14px 0;
+}
+.flow-symbol-card {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+  padding: 12px; text-align: center;
+}
+.flow-symbol-card svg { width: 96px; height: 48px; display: block; margin: 0 auto 6px; }
+.flow-symbol-card strong { display: block; font-size: 13.5px; color: var(--ink); }
+.flow-symbol-card span { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+/* Buttons */
+.btn {
+  appearance: none; border: 1px solid var(--border-strong); background: var(--surface);
+  color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 600;
+  padding: 8px 14px; border-radius: 9px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.1s ease;
+}
+.btn:hover:not(:disabled) { background: var(--surface-soft); }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: 0.42; cursor: not-allowed; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+.btn.primary:hover:not(:disabled) { background: var(--accent-dark); }
+.btn.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-ink); }
+.btn.warn:hover:not(:disabled) { background: #FDE68A; }
+.btn.ghost { background: var(--surface); border-color: var(--border); color: var(--ink-soft); }
+.btn.sm { padding: 6px 11px; font-size: 12.5px; }
+
+/* Teh-Manis-Style Step Animation Player */
+.anim-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px 22px; margin: 20px 0;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.65);
+}
+.anim-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.anim-badge {
+  font-size: 11.5px; font-weight: 700; color: var(--accent-dark);
+  background: var(--accent-soft); border: 1px solid var(--accent-tint);
+  padding: 3px 10px; border-radius: 999px;
+}
+.anim-done-pill {
+  font-size: 11.5px; font-weight: 600; color: #166534;
+  background: var(--ok-soft); border: 1px solid var(--ok-border);
+  padding: 2px 9px; border-radius: 999px;
+}
+.anim-done-pill[hidden] { display: none; }
+.anim-title { font-size: 17px; font-weight: 700; color: var(--ink); margin: 4px 0 4px; }
+.anim-sub { font-size: 13.5px; color: var(--muted); margin: 0 0 14px; }
+.astage {
+  background: linear-gradient(180deg, #F4F8FB 0%, #EAF2F8 100%);
+  border: 1px solid #D9E5EE; border-radius: 12px; padding: 14px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; min-height: 250px;
+}
+.astage svg.anim-svg { width: 100%; max-width: 390px; height: auto; display: block; }
+.astage svg.anim-svg.paused, .astage svg.anim-svg.paused * { animation-play-state: paused !important; }
+.astep { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 13px; font-size: 14px; }
+.astep b {
+  color: var(--accent-dark); font-weight: 700; background: var(--accent-soft);
+  border: 1px solid var(--accent-tint); padding: 2px 10px; border-radius: 999px; font-size: 12.5px;
+}
+.astep span { font-weight: 600; color: var(--ink); }
+.pbar {
+  width: 100%; height: 7px; background: var(--surface-soft);
+  border: 1px solid var(--border); border-radius: 999px; overflow: hidden; margin: 10px 0 12px;
+}
+.pbar > div { height: 100%; width: 0%; background: var(--accent); border-radius: 999px; transition: width 0.45s cubic-bezier(.22,.61,.36,1); }
+.adesc {
+  font-size: 14.5px; color: var(--ink-soft); background: var(--bg);
+  border: 1px solid var(--border); border-radius: 10px;
+  padding: 11px 14px; margin: 0 0 12px; min-height: 52px;
+}
+.actrl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; }
+.actrl .btn { font-size: 12.5px; padding: 7px 12px; }
+.aresult { margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--border-strong); }
+.aresult[hidden] { display: none; }
+.aresult h4 { font-size: 15px; margin: 0 0 6px; color: var(--ink); }
+.aresult .core {
+  font-size: 14px; color: var(--ink); background: var(--ok-soft);
+  border: 1px solid var(--ok-border); border-radius: 9px; padding: 10px 13px; margin: 10px 0 12px;
+}
+.rel-box {
+  margin-top: 12px; background: var(--bg); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 14px;
+}
+.rel-box[hidden] { display: none; }
+.rel-item {
+  display: grid; grid-template-columns: minmax(125px, 210px) 1fr;
+  gap: 8px 14px; padding: 7px 0; border-bottom: 1px solid var(--border);
+  font-size: 13.5px; align-items: baseline;
+}
+.rel-item:last-child { border-bottom: none; padding-bottom: 2px; }
+.rel-item code {
+  font-family: var(--mono); font-size: 12.5px; color: var(--accent-dark);
+  background: var(--accent-soft); border: 1px solid var(--accent-tint);
+  padding: 2px 7px; border-radius: 6px; display: inline-block; word-break: break-word;
+}
+
+/* Home cards & progress */
+.chapter-link-card {
+  display: flex; flex-direction: column; justify-content: space-between;
+  background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+  padding: 18px; cursor: pointer; text-align: left; font: inherit;
+  transition: border-color 0.18s ease, transform 0.15s ease;
+}
+.chapter-link-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.chapter-link-card h3 { margin: 4px 0 6px; font-size: 16px; }
+.chapter-link-card p { font-size: 13.5px; margin-bottom: 12px; }
+.chapter-link-footer { font-size: 12.5px; font-weight: 600; color: var(--accent); }
+.progress-row {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px; padding-top: 14px; margin-top: 16px;
+  border-top: 1px solid var(--border); font-size: 13.5px; color: var(--muted);
+}
+
+/* Interactive Labs */
+.lab-box {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 12px; padding: 18px 20px; margin: 18px 0;
+}
+.lab-title { font-size: 15px; font-weight: 700; color: var(--ink); margin: 0 0 4px; }
+.lab-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0 12px; }
+input[type="text"], input[type="number"], input[type="password"], select, textarea {
+  font: inherit; font-size: 14px; padding: 8px 11px;
+  border: 1px solid var(--border-strong); border-radius: 8px;
+  background: var(--surface); color: var(--ink);
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent-tint); border-color: var(--accent); }
+textarea { width: 100%; min-height: 78px; resize: vertical; }
+
+.pill-btn {
+  appearance: none; border: 1px solid var(--border-strong); background: var(--surface);
+  color: var(--ink-soft); font: inherit; font-size: 13px; font-weight: 600;
+  padding: 6px 12px; border-radius: 999px; cursor: pointer; transition: all .15s ease;
+}
+.pill-btn:hover { border-color: var(--accent); color: var(--ink); }
+.pill-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* Quality table highlights */
+.bad-cell { background: var(--danger-soft) !important; color: #991B1B !important; font-weight: 600; cursor: pointer; }
+.fixed-cell { background: var(--ok-soft) !important; color: #166534 !important; font-weight: 600; }
+
+/* Binary switches */
+.bit-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+.bit-btn {
+  appearance: none; border: 1.5px solid var(--border-strong); background: var(--surface);
+  border-radius: 10px; padding: 10px 4px; cursor: pointer; text-align: center;
+  font: inherit; transition: all 0.16s ease;
+}
+.bit-btn .bit-val { display: block; font-size: 20px; font-weight: 800; font-family: var(--mono); color: var(--muted); }
+.bit-btn .bit-wt { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+.bit-btn.on { background: var(--accent); border-color: var(--accent-dark); }
+.bit-btn.on .bit-val { color: #FFFFFF; }
+.bit-btn.on .bit-wt { color: #CCFBF1; }
+.bit-readout {
+  display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 12px 15px; margin-top: 10px; font-size: 14px;
+}
+
+/* Search pills */
+.array-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+.arr-cell {
+  min-width: 44px; padding: 6px 8px; text-align: center;
+  border: 1.5px solid var(--border-strong); border-radius: 8px; background: var(--surface);
+  transition: all 0.2s ease;
+}
+.arr-cell .idx { display: block; font-size: 10.5px; color: var(--muted); font-family: var(--mono); }
+.arr-cell .num { display: block; font-size: 15px; font-weight: 700; font-family: var(--mono); color: var(--ink); }
+.arr-cell.checked { background: var(--warn-bg); border-color: #D97706; }
+.arr-cell.found { background: var(--ok-soft); border-color: #16A34A; color: #166534; }
+.arr-cell.eliminated { opacity: 0.35; background: var(--surface-soft); }
+
+/* Accordions for secondary analogies & hints */
+details.more-analogi {
+  margin-top: 12px; border: 1px solid var(--border); border-radius: 10px;
+  background: var(--bg); padding: 10px 14px;
+}
+details.more-analogi summary { cursor: pointer; font-size: 13.5px; font-weight: 600; color: var(--accent-dark); list-style: none; }
+details.more-analogi summary::-webkit-details-marker { display: none; }
+details.more-analogi summary::before { content: "▸ "; }
+details.more-analogi[open] summary::before { content: "▾ "; }
+details.more-analogi ul { margin: 10px 0 4px; padding-left: 18px; font-size: 13.5px; color: var(--ink-soft); }
+details.more-analogi li { margin-bottom: 5px; }
+
+/* Quiz & Evaluation */
+.quiz-item { border: 1px solid var(--border); border-radius: 12px; padding: 15px 16px; margin-bottom: 12px; background: var(--bg); }
+.quiz-q { font-weight: 600; color: var(--ink); margin-bottom: 10px; font-size: 14.5px; }
+.quiz-opts { display: flex; flex-direction: column; gap: 7px; }
+.quiz-opt {
+  text-align: left; padding: 9px 12px; border: 1px solid var(--border-strong);
+  border-radius: 8px; background: var(--surface); color: var(--ink);
+  font: inherit; font-size: 14px; cursor: pointer; transition: border-color 0.15s, background 0.15s;
+}
+.quiz-opt:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+.quiz-opt.correct { background: var(--ok-soft); border-color: #16A34A; color: #14532D; font-weight: 600; }
+.quiz-opt.wrong { background: var(--danger-soft); border-color: var(--danger); color: #7F1D1D; }
+.quiz-fb { margin-top: 8px; font-size: 13.5px; color: var(--ink-soft); }
+.eval-q { margin-bottom: 18px; background: var(--bg); border: 1px solid var(--border); border-radius: 11px; padding: 14px 16px; }
+.eval-q label { display: block; font-weight: 600; font-size: 14.5px; margin-bottom: 7px; color: var(--ink); }
+
+.chapter-pager {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 12px; margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border);
+}
+
+/* Footer & Modal */
+.site-footer { border-top: 1px solid var(--border); background: var(--surface); padding: 18px 20px; font-size: 12.5px; color: var(--muted); }
+.footer-inner { max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+.footer-btn {
+  border: 1px solid var(--border); background: var(--bg); color: var(--ink-soft);
+  font: inherit; font-size: 12px; padding: 5px 10px; border-radius: 7px; cursor: pointer;
+}
+.footer-btn:hover { border-color: var(--accent); color: var(--accent-dark); }
+.status-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #94A3B8; margin-right: 5px; vertical-align: middle; }
+.status-dot.live { background: #16A34A; }
+
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(15, 23, 42, 0.35);
+  display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 100;
+}
+.modal-backdrop[hidden] { display: none; }
+.modal-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  max-width: 520px; width: 100%; padding: 24px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.14);
+}
+
+/* Summary checklist */
+.check-list { list-style: none; padding: 0; margin: 10px 0 0; }
+.check-list li {
+  position: relative; padding: 6px 0 6px 26px; color: var(--ink-soft); font-size: 15px;
+}
+.check-list li::before {
+  content: "✓"; position: absolute; left: 0; top: 6px;
+  color: var(--accent); font-weight: 800;
+}
+
+/* SVG animation helpers */
+.anim-svg text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+.anim-svg .st { opacity: 0; transition: opacity 0.45s ease, transform 0.45s cubic-bezier(.22,.61,.36,1); }
+.anim-svg.s1 .on-s1,
+.anim-svg.s2 .on-s2,
+.anim-svg.s3 .on-s3,
+.anim-svg.s4 .on-s4,
+.anim-svg.s5 .on-s5 { opacity: 1; }
+
+/* Hide previous single-step highlights when advancing */
+.anim-svg.s2 .only-s1,
+.anim-svg.s3 .only-s2,
+.anim-svg.s4 .only-s3,
+.anim-svg.s5 .only-s4 { opacity: 0 !important; }
+
+/* Keyframes for Teh Manis & Von Neumann */
+@keyframes teaStream { 0%, 100% { opacity: 0.95; } 50% { opacity: 0.45; } }
+@keyframes teaStir {
+  0% { transform: translateX(-12px) rotate(-6deg); }
+  50% { transform: translateX(12px) rotate(6deg); }
+  100% { transform: translateX(-12px) rotate(-6deg); }
+}
+@keyframes teaSteam {
+  0% { transform: translateY(5px); opacity: 0.25; }
+  50% { transform: translateY(-5px); opacity: 0.85; }
+  100% { transform: translateY(-14px); opacity: 0; }
+}
+@keyframes gentlePulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+@keyframes flowDash { to { stroke-dashoffset: -24; } }
+
+.anim-svg.s2 .tea-pour { animation: teaStream 0.85s ease-in-out infinite; }
+.anim-svg.s5 .tea-spoon { transform-origin: 160px 108px; animation: teaStir 1.15s ease-in-out infinite; }
+.anim-svg.s2 .steam-line { animation: teaSteam 2s ease-in-out infinite; }
+.anim-svg.s2 .steam-line.d2 { animation-delay: 0.55s; }
+.anim-svg.s2 .steam-line.d3 { animation-delay: 1.1s; }
+.anim-svg .dash-flow { stroke-dasharray: 6 6; animation: flowDash 1s linear infinite; }
+
+/* Tea liquid color & level */
+.anim-svg #tehWater { transform-origin: 160px 212px; transform: scaleY(0); transition: transform 0.7s ease, fill 0.8s ease; }
+.anim-svg.s2 #tehWater { transform: scaleY(0.95); fill: #D9ECF6; }
+.anim-svg.s3 #tehWater { fill: #C57B42; }
+.anim-svg.s4 #tehWater { fill: #B4652E; }
+.anim-svg.s5 #tehWater { fill: #9D4E1D; }
+
+/* Teabag dip */
+.anim-svg #tehBag { transform: translateY(-48px); opacity: 0; transition: transform 0.7s ease, opacity 0.4s ease; }
+.anim-svg.s3 #tehBag { transform: translateY(0px); opacity: 1; }
+
+/* Sugar crystals */
+.anim-svg #tehSugar { opacity: 0; transition: opacity 0.45s ease, transform 0.6s ease; }
+.anim-svg.s4 #tehSugar { opacity: 1; }
+.anim-svg.s5 #tehSugar { opacity: 0; transform: translateY(8px); }
+
+/* Dekomposisi cake split */
+.anim-svg .cake-piece { transition: transform 0.6s cubic-bezier(.22,.61,.36,1), opacity 0.45s ease; }
+.anim-svg.s2 #ckP1 { transform: translate(-12px, -4px); }
+.anim-svg.s2 #ckP2 { transform: translate(0px, -10px); }
+.anim-svg.s2 #ckP3 { transform: translate(12px, -4px); }
+
+/* Von Neumann highlight stroke */
+.anim-svg .vn-box { transition: fill 0.35s ease, stroke 0.35s ease, stroke-width 0.35s ease; }
+.anim-svg.s1 #vnInput { fill: #CCFBF1; stroke: #0F766E; stroke-width: 2.5; }
+.anim-svg.s2 #vnRam { fill: #CCFBF1; stroke: #0F766E; stroke-width: 2.5; }
+.anim-svg.s3 #vnCu { fill: #FEF3C7; stroke: #D97706; stroke-width: 2.5; }
+.anim-svg.s4 #vnAlu { fill: #CCFBF1; stroke: #0F766E; stroke-width: 2.5; }
+.anim-svg.s5 #vnOut { fill: #DCFCE7; stroke: #16A34A; stroke-width: 2.5; }
+
+/* Switchboard SVG in Bab 3 */
+.anim-svg .sw-knob { transition: transform 0.3s ease, fill 0.3s ease; }
+.anim-svg .sw-card { transition: fill 0.3s ease, stroke 0.3s ease; }
+
+@media (max-width: 720px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .card, .hero { padding: 20px 18px; }
+  .header-inner { padding: 10px 14px; }
+  .nav-tab { padding: 6px 10px; font-size: 13px; }
+  .rel-item { grid-template-columns: 1fr; gap: 4px; }
+  .bit-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .chapter-pager { flex-direction: column; align-items: stretch; }
+  .chapter-pager .btn { justify-content: center; }
+}
+
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-title">Modul 1: Berpikir Komputasional dan Sistem Komputer</div>
+      <div class="brand-meta" data-bind="metaLine">Informatika Kelas X (Fase E) · MAN Kendal · Semester Gasal 2026/2027</div>
+    </div>
+    <nav class="nav-tabs" aria-label="Navigasi Modul">
+      <button type="button" class="nav-tab active" data-page="home">Beranda</button>
+      <button type="button" class="nav-tab" data-page="bab1">Bab 1</button>
+      <button type="button" class="nav-tab" data-page="bab2">Bab 2</button>
+      <button type="button" class="nav-tab" data-page="bab3">Bab 3</button>
+      <button type="button" class="nav-tab" data-page="evaluasi">Evaluasi</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+<!-- ═══════════════ BERANDA ═══════════════ -->
+<section class="page" id="p-home">
+  <div class="hero">
+    <span class="eyebrow">Informatika Kelas X (Fase E) · <span data-bind="sekolah">MAN Kendal</span></span>
+    <h1>Modul 1: Berpikir Komputasional dan Sistem Komputer</h1>
+    <p class="lead">Buku pegangan interaktif untuk memecahkan masalah secara runtut dan memahami cara komputer bekerja. Setiap konsep dilengkapi analogi kontekstual, animasi langkah demi langkah bergaya <em>Pembuat Teh Manis</em>, serta simulasi langsung di dalam bab.</p>
+    <p class="muted" style="margin-top:10px">Semester <b data-bind="semester">Gasal</b> <b data-bind="tahunAjaran">2026/2027</b> · Bagian bertanda <span class="tag-pengayaan" style="margin-left:0">Pengayaan</span> boleh dipelajari setelah materi inti dikuasai.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px">
+      <button type="button" class="btn primary" data-page="bab1">Mulai dari Bab 1 →</button>
+      <button type="button" class="btn ghost" data-page="evaluasi">Langsung ke Evaluasi</button>
+    </div>
+    <div class="progress-row">
+      <span id="homeAnimProg">Animasi selesai diputar: 0 dari 7</span>
+      <div style="flex:1;min-width:140px;max-width:260px">
+        <div class="pbar" style="margin:0"><div id="homeAnimBar"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <button type="button" class="chapter-link-card" data-page="bab1">
+      <div>
+        <span class="sec-badge">Bab 1 · Pertemuan 1–2</span>
+        <h3>Berpikir Komputasional dan Data</h3>
+        <p>Empat pilar berpikir komputasional, perbedaan data dan informasi, struktur data (inti &amp; pengayaan), serta kualitas data.</p>
+      </div>
+      <span class="chapter-link-footer">2 animasi + lab kualitas data →</span>
+    </button>
+
+    <button type="button" class="chapter-link-card" data-page="bab2">
+      <div>
+        <span class="sec-badge">Bab 2 · Pertemuan 3–4</span>
+        <h3>Algoritma dan Pseudocode</h3>
+        <p>Lima ciri algoritma, diagram alir, pencarian &amp; pengurutan, pseudocode tiga struktur dasar, serta tracing dan debugging.</p>
+      </div>
+      <span class="chapter-link-footer">3 animasi + simulator &amp; tracer →</span>
+    </button>
+
+    <button type="button" class="chapter-link-card" data-page="bab3">
+      <div>
+        <span class="sec-badge">Bab 3 · Pertemuan 5–6</span>
+        <h3>Sistem Komputer dan Sistem Operasi</h3>
+        <p>Model Von Neumann, alur IPO dan siklus CPU, bilangan biner &amp; ukuran data, serta jenis dan fungsi sistem operasi.</p>
+      </div>
+      <span class="chapter-link-footer">2 animasi + sakelar biner 8-bit →</span>
+    </button>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <span class="sec-badge">Peta Animasi &amp; Praktik</span>
+    <h2>Daftar Animasi Interaktif dalam Modul Ini</h2>
+    <p class="muted">Setiap animasi berada langsung di dalam bab yang relevan sehingga kamu tidak perlu berpindah menu. Tekan <b>Play</b> pada tiap animasi untuk mengaktifkan penanda selesai.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Lokasi</th><th>Judul Animasi</th><th>Konsep yang Dipelajari</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Bab 1 · 1.1</td><td>Memotong Kue Besar</td><td>Dekomposisi, pengenalan pola, abstraksi, algoritma</td></tr>
+          <tr><td>Bab 1 · 1.2</td><td>Loker Bernomor</td><td>Array berindeks mulai dari 0 dibanding List</td></tr>
+          <tr><td>Bab 2 · 2.1</td><td>Pembuat Teh Manis</td><td>5 ciri algoritma: input, jelas, berakhir, dapat dikerjakan, output</td></tr>
+          <tr><td>Bab 2 · 2.3</td><td>Membuka Kamus di Tengah</td><td>Pencarian biner vs berurutan pada 9 data terurut</td></tr>
+          <tr><td>Bab 2 · 2.4</td><td>Gelembung Naik (Bubble Sort)</td><td>Pengurutan data <code>5, 2, 4, 1</code> dalam 3 putaran</td></tr>
+          <tr><td>Bab 3 · 3.1</td><td>Dapur Von Neumann</td><td>Alur Input → RAM → CU → ALU → Output</td></tr>
+          <tr><td>Bab 3 · 3.3</td><td>Sakelar Biner <code>13 → 1101</code> <span class="tag-pengayaan">Pengayaan</span></td><td>Representasi bobot 8, 4, 2, 1 menjadi bit 0 dan 1</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ BAB 1 ═══════════════ -->
+<section class="page" id="p-bab1" hidden>
+  <div class="card">
+    <span class="sec-badge">Bab 1 · Pertemuan 1 dan 2</span>
+    <h1>Berpikir Komputasional dan Data</h1>
+    <p>Bab ini mengenalkan empat langkah dasar memecahkan masalah secara sistematis, cara menata fakta menjadi struktur data yang rapi, serta standar menjaga kualitas dan privasi data.</p>
+  </div>
+
+  <!-- 1.1 -->
+  <div class="card">
+    <h2>1.1 Berpikir Komputasional</h2>
+    <p>Berpikir komputasional adalah cara memecahkan masalah secara runtut, sehingga solusinya dapat dijalankan oleh manusia maupun komputer.</p>
+    <div class="analogi-note"><b>Analogi utama:</b> seperti panitia yang menyiapkan acara besar dengan membagi tugas dan menyusun urutan kerja agar tidak ada yang terlewat.</div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Konsep</th><th>Pengertian Singkat</th><th>Contoh (Masalah Sampah Kantin)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Dekomposisi</td><td>Memecah masalah besar menjadi bagian kecil</td><td>Masalah sampah dipecah menjadi tempat sampah, kebiasaan siswa, dan jadwal piket</td></tr>
+          <tr><td>Pengenalan pola</td><td>Mencari kesamaan atau keteraturan berulang</td><td>Sampah selalu menumpuk tepat setelah jam istirahat</td></tr>
+          <tr><td>Abstraksi</td><td>Memilih informasi penting dan mengabaikan detail tidak relevan</td><td>Menghitung jumlah tempat sampah tanpa memedulikan warna dinding kantin</td></tr>
+          <tr><td>Algoritma</td><td>Menyusun urutan langkah penyelesaian yang jelas</td><td>Kumpulkan, pilah, lalu angkut ke tempat pembuangan</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <details class="more-analogi">
+      <summary>Lihat analogi sehari-hari untuk keempat konsep</summary>
+      <ul>
+        <li><b>Dekomposisi:</b> memotong kue besar menjadi potongan kecil agar mudah dimakan.</li>
+        <li><b>Pengenalan pola:</b> membaca awan gelap sebagai tanda akan turun hujan.</li>
+        <li><b>Abstraksi:</b> peta rute yang tidak menggambar setiap pohon di pinggir jalan.</li>
+        <li><b>Algoritma:</b> urutan wudu yang dilakukan secara teratur dari awal sampai akhir.</li>
+      </ul>
+    </details>
+
+    <div id="anim_dekomp"></div>
+  </div>
+
+  <!-- 1.2 -->
+  <div class="card">
+    <h2>1.2 Data dan Struktur Data</h2>
+    <p><b>Data</b> adalah fakta mentah yang dapat diolah, misalnya nama dan nilai siswa. <b>Informasi</b> adalah hasil olahan data yang bermakna, misalnya rata-rata nilai kelas.</p>
+    <div class="analogi-note"><b>Analogi:</b> data seperti bahan mentah di dapur, sedangkan informasi seperti masakan yang siap disajikan.</div>
+
+    <h3>Jenis Struktur Data</h3>
+    <p>Struktur data adalah cara menata data agar mudah disimpan, dicari, dan dipakai kembali—ibarat cara menata buku di perpustakaan agar cepat ditemukan.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Struktur Data</th><th>Kategori</th><th>Contoh Penggunaan</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>List (daftar)</td><td><span class="tag-inti">Inti</span></td><td>Daftar belanja yang bisa ditambah atau dihapus kapan saja</td></tr>
+          <tr><td>Array (larik)</td><td><span class="tag-inti">Inti</span></td><td>Nilai 5 siswa yang tersimpan pada posisi bernomor urut</td></tr>
+          <tr><td>Tabel</td><td><span class="tag-inti">Inti</span></td><td>Daftar nama, kelas, dan nilai dalam baris serta kolom</td></tr>
+          <tr><td>Stack (tumpukan)</td><td><span class="tag-pengayaan" style="margin-left:0">Pengayaan</span></td><td>Tombol urungkan (<em>undo</em>): yang terakhir masuk diambil lebih dulu (LIFO)</td></tr>
+          <tr><td>Queue (antrean)</td><td><span class="tag-pengayaan" style="margin-left:0">Pengayaan</span></td><td>Antrean cetak (<em>print</em>): yang datang lebih dulu diproses lebih dulu (FIFO)</td></tr>
+          <tr><td>Tree (pohon)</td><td><span class="tag-pengayaan" style="margin-left:0">Pengayaan</span></td><td>Struktur folder di dalam folder pada komputer</td></tr>
+          <tr><td>Graph</td><td><span class="tag-pengayaan" style="margin-left:0">Pengayaan</span></td><td>Peta pertemanan atau jaringan rute antardesa</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <details class="more-analogi">
+      <summary>Lihat analogi untuk setiap struktur data</summary>
+      <ul>
+        <li><b>List:</b> catatan di kertas yang terus bisa ditambah barisnya.</li>
+        <li><b>Array:</b> loker berjajar dan bernomor tetap.</li>
+        <li><b>Tabel:</b> buku absen kelas dengan kolom nama, kelas, dan nilai.</li>
+        <li><b>Stack:</b> tumpukan piring—piring terakhir yang ditaruh diambil paling dulu.</li>
+        <li><b>Queue:</b> antrean kantin—yang datang dulu dilayani lebih dulu.</li>
+        <li><b>Tree:</b> silsilah keluarga yang bercabang dari induk ke keturunan.</li>
+        <li><b>Graph:</b> jalan-jalan yang saling menghubungkan antar desa.</li>
+      </ul>
+    </details>
+
+    <div class="info-callout">
+      <b>Penting tentang nomor posisi Array:</b> pada banyak bahasa pemrograman, indeks array dimulai dari <code>0</code>, bukan <code>1</code>. Anggap seperti lantai dasar (<code>0</code>) sebelum lantai satu (<code>1</code>).
+    </div>
+
+    <div id="anim_array"></div>
+  </div>
+
+  <!-- 1.3 -->
+  <div class="card">
+    <h2>1.3 Kualitas Data dan Etika Privasi</h2>
+    <p>Data yang tidak dirapikan dapat menghasilkan kesimpulan yang keliru. Berikut empat masalah kualitas data yang paling sering ditemui beserta cara perbaikannya.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Masalah Kualitas</th><th>Contoh Kasus</th><th>Cara Perbaikan</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Tidak lengkap</td><td>Kolom kelas siswa kosong</td><td>Lengkapi dari sumber data resmi</td></tr>
+          <tr><td>Tidak konsisten</td><td>Penulisan kelas bercampur: <code>X-A</code>, <code>XA</code>, <code>10A</code></td><td>Samakan menjadi satu format baku</td></tr>
+          <tr><td>Ganda (duplikat)</td><td>Nama siswa yang sama tercatat dua kali</td><td>Hapus baris salinan yang berlebihan</td></tr>
+          <tr><td>Tidak akurat</td><td>Nilai tercatat <code>850</code> padahal skala <code>0–100</code></td><td>Periksa ulang terhadap sumber asli</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <details class="more-analogi">
+      <summary>Lihat analogi untuk empat masalah kualitas data</summary>
+      <ul>
+        <li><b>Tidak lengkap:</b> puzzle yang kehilangan kepingannya.</li>
+        <li><b>Tidak konsisten:</b> satu orang yang sama dipanggil dengan tiga nama berbeda.</li>
+        <li><b>Ganda:</b> satu tamu undangan dihitung dua kali dalam daftar makan.</li>
+        <li><b>Tidak akurat:</b> timbangan yang jarumnya rusak sehingga angkanya melenceng.</li>
+      </ul>
+    </details>
+
+    <!-- Lab Kualitas Data -->
+    <div class="lab-box">
+      <p class="lab-title">🧪 Lab Interaktif: Perbaiki Tabel Data Kelas</p>
+      <p class="small">Klik sel berwarna merah muda untuk memperbaiki keempat masalah kualitas data sesuai materi di atas.</p>
+      <div class="table-wrap" style="margin:10px 0">
+        <table id="qualityTable">
+          <thead>
+            <tr><th>No</th><th>Nama</th><th>Kelas</th><th>Nilai</th><th>Status</th></tr>
+          </thead>
+          <tbody id="qualityBody"></tbody>
+        </table>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+        <span id="qualityStatus" class="small" style="font-weight:600;color:var(--ink)">Masalah tersisa: 4 dari 4</span>
+        <button type="button" class="btn ghost sm" id="qualityReset">Ulangi Simulasi</button>
+      </div>
+    </div>
+
+    <div class="warn-callout">
+      <b>Etika data:</b> jaga kejujuran dan privasi data temanmu. Data pribadi seperti titipan berharga yang harus dijaga, tidak boleh disebarkan tanpa izin atau diubah seenaknya.
+    </div>
+  </div>
+
+  <div class="chapter-pager">
+    <button type="button" class="btn ghost" data-page="home">← Beranda</button>
+    <button type="button" class="btn primary" data-page="bab2">Lanjut ke Bab 2: Algoritma &amp; Pseudocode →</button>
+  </div>
+</section>
+
+<!-- ═══════════════ BAB 2 ═══════════════ -->
+<section class="page" id="p-bab2" hidden>
+  <div class="card">
+    <span class="sec-badge">Bab 2 · Pertemuan 3 dan 4</span>
+    <h1>Algoritma dan Pseudocode</h1>
+    <p>Setelah memahami cara memecah masalah dan menata data, sekarang kita menyusun langkah penyelesaian yang jelas, menggambarkannya dalam diagram alir, membandingkan algoritma pencarian dan pengurutan, lalu menuliskannya sebagai pseudocode.</p>
+  </div>
+
+  <!-- 2.1 -->
+  <div class="card">
+    <h2>2.1 Pengertian dan Lima Ciri Algoritma</h2>
+    <p>Algoritma adalah urutan langkah yang jelas dan berhingga untuk menyelesaikan suatu masalah.</p>
+    <div class="analogi-note"><b>Analogi utama:</b> seperti resep masakan—bahan jelas, takaran pasti, urutan teratur, dan berhenti saat masakan selesai disajikan.</div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Ciri Algoritma</th><th>Contoh Nyata</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Ada masukan (input)</td><td>Harga barang dan jumlah yang dibeli</td></tr>
+          <tr><td>Ada keluaran (output)</td><td>Total bayar yang harus diserahkan</td></tr>
+          <tr><td>Jelas (tidak ambigu)</td><td>“Tambah 1 sendok gula”, bukan “tambah secukupnya”</td></tr>
+          <tr><td>Berakhir (finite)</td><td>Berhenti setelah semua data barang selesai diperiksa</td></tr>
+          <tr><td>Dapat dikerjakan</td><td>Setiap langkah mungkin dilakukan dengan alat yang tersedia</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <details class="more-analogi">
+      <summary>Lihat analogi untuk kelima ciri algoritma</summary>
+      <ul>
+        <li><b>Masukan:</b> bahan masakan yang disiapkan di meja.</li>
+        <li><b>Keluaran:</b> hidangan jadi yang siap dinikmati.</li>
+        <li><b>Jelas:</b> petunjuk arah yang menyebut nama belokan, bukan sekadar “kira-kira ke sana”.</li>
+        <li><b>Berakhir:</b> perlombaan yang memiliki garis akhir (finis).</li>
+        <li><b>Dapat dikerjakan:</b> resep yang memakai peralatan yang memang tersedia di dapur.</li>
+      </ul>
+    </details>
+
+    <div id="anim_teh"></div>
+  </div>
+
+  <!-- 2.2 -->
+  <div class="card">
+    <h2>2.2 Diagram Alir (Flowchart)</h2>
+    <p>Diagram alir menggambarkan urutan langkah algoritma dengan simbol baku agar alur kerja mudah dibaca sekilas.</p>
+
+    <div class="flow-strip">
+      <div class="flow-symbol-card">
+        <svg viewBox="0 0 100 50"><rect x="10" y="10" width="80" height="30" rx="15" fill="#F0FDFA" stroke="#0F766E" stroke-width="2.5"/></svg>
+        <strong>Oval</strong><span>Mulai dan selesai</span>
+      </div>
+      <div class="flow-symbol-card">
+        <svg viewBox="0 0 100 50"><polygon points="22,10 92,10 78,40 8,40" fill="#F0FDFA" stroke="#0F766E" stroke-width="2.5"/></svg>
+        <strong>Jajar genjang</strong><span>Masukan dan keluaran</span>
+      </div>
+      <div class="flow-symbol-card">
+        <svg viewBox="0 0 100 50"><rect x="10" y="10" width="80" height="30" rx="3" fill="#F0FDFA" stroke="#0F766E" stroke-width="2.5"/></svg>
+        <strong>Persegi panjang</strong><span>Proses / perhitungan</span>
+      </div>
+      <div class="flow-symbol-card">
+        <svg viewBox="0 0 100 50"><polygon points="50,5 88,25 50,45 12,25" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/></svg>
+        <strong>Belah ketupat</strong><span>Keputusan (Ya / Tidak)</span>
+      </div>
+      <div class="flow-symbol-card">
+        <svg viewBox="0 0 100 50">
+          <line x1="12" y1="25" x2="80" y2="25" stroke="#0F766E" stroke-width="3"/>
+          <polygon points="88,25 74,17 74,33" fill="#0F766E"/>
+        </svg>
+        <strong>Panah</strong><span>Arah alur langkah</span>
+      </div>
+    </div>
+
+    <details class="more-analogi">
+      <summary>Lihat analogi untuk simbol diagram alir</summary>
+      <ul>
+        <li><b>Oval:</b> pintu masuk dan pintu keluar gedung.</li>
+        <li><b>Jajar genjang:</b> loket tempat menerima dan menyerahkan berkas.</li>
+        <li><b>Persegi panjang:</b> meja kerja tempat mengolah sesuatu.</li>
+        <li><b>Belah ketupat:</b> persimpangan jalan dengan pilihan arah.</li>
+        <li><b>Panah:</b> rambu penunjuk arah arus jalan.</li>
+      </ul>
+    </details>
+  </div>
+
+  <!-- 2.3 -->
+  <div class="card">
+    <h2>2.3 Algoritma Pencarian</h2>
+    <div class="grid-2">
+      <div class="mini-card">
+        <h4>Pencarian Berurutan (Linear Search)</h4>
+        <p>Memeriksa data satu per satu dari awal hingga ketemu atau habis. Cocok untuk data yang belum terurut.</p>
+      </div>
+      <div class="mini-card">
+        <h4>Pencarian Biner (Binary Search)</h4>
+        <p>Memeriksa nilai tengah lalu membuang separuh bagian yang tidak mungkin. <b>Syarat wajib:</b> data harus sudah terurut.</p>
+      </div>
+    </div>
+    <div class="analogi-note"><b>Analogi:</b> pencarian berurutan seperti mencari sandal di deretan sandal masjid satu per satu; pencarian biner seperti membuka kamus di tengah lalu memilih bagian depan atau belakang.</div>
+
+    <p style="margin-top:12px"><b>Contoh buku:</b> cari angka <code>47</code> pada data terurut <code>4, 9, 15, 22, 28, 33, 47, 51, 60</code>.</p>
+    <ul style="margin:6px 0 12px;color:var(--ink-soft)">
+      <li><b>Berurutan:</b> memeriksa <code>4, 9, 15, 22, 28, 33, 47</code> — butuh <b>7 kali pemeriksaan</b>.</li>
+      <li><b>Biner:</b> periksa titik tengah <code>28</code> (terlalu kecil, buang kiri), lalu periksa titik tengah bagian kanan <code>47</code> — cukup <b>2 kali pemeriksaan</b>.</li>
+    </ul>
+
+    <div class="info-callout">
+      <b>Mencari nilai terbesar:</b> pada <code>7, 3, 12, 5</code>, anggap <code>7</code> sebagai terbesar sementara, bandingkan dengan <code>3</code> (tetap 7), bandingkan dengan <code>12</code> (digantikan jadi 12), bandingkan dengan <code>5</code> (tetap 12). Hasilnya <b>12</b>—seperti juara bertahan yang ditantang satu per satu.
+    </div>
+
+    <div id="anim_binsearch"></div>
+
+    <!-- Lab Perbandingan Pencarian -->
+    <div class="lab-box">
+      <p class="lab-title">🧪 Lab Interaktif: Bandingkan Pencarian Berurutan vs Biner</p>
+      <p class="small">Pilih angka yang ingin dicari pada larik terurut <code>[4, 9, 15, 22, 28, 33, 47, 51, 60]</code>, lalu jalankan perbandingan jumlah pemeriksaan.</p>
+      <div class="lab-controls">
+        <label for="searchTarget" class="small" style="font-weight:600;color:var(--ink)">Target:</label>
+        <select id="searchTarget">
+          <option value="4">4</option>
+          <option value="9">9</option>
+          <option value="15">15</option>
+          <option value="22">22</option>
+          <option value="28">28</option>
+          <option value="33">33</option>
+          <option value="47" selected>47</option>
+          <option value="51">51</option>
+          <option value="60">60</option>
+        </select>
+        <button type="button" class="btn primary sm" id="runSearchBtn">Bandingkan Langkah</button>
+      </div>
+      <div style="margin-top:8px">
+        <div class="small" style="font-weight:600;color:var(--ink)">Pencarian Berurutan: <span id="linCount" style="color:var(--accent-dark)">—</span></div>
+        <div class="array-row" id="linRow"></div>
+      </div>
+      <div style="margin-top:8px">
+        <div class="small" style="font-weight:600;color:var(--ink)">Pencarian Biner: <span id="binCount" style="color:var(--accent-dark)">—</span></div>
+        <div class="array-row" id="binRow"></div>
+      </div>
+      <p class="small" id="searchSummary" style="margin:6px 0 0;color:var(--ink)"></p>
+    </div>
+  </div>
+
+  <!-- 2.4 -->
+  <div class="card">
+    <h2>2.4 Algoritma Pengurutan &amp; Efisiensi</h2>
+    <p>Tiga algoritma pengurutan dasar yang sering dipelajari:</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Algoritma</th><th>Cara Kerja</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Bubble sort</td><td>Menukar dua data bersebelahan yang salah urutan secara berulang sampai rapi</td></tr>
+          <tr><td>Selection sort</td><td>Memilih data terkecil lalu menempatkannya di posisi paling depan</td></tr>
+          <tr><td>Insertion sort</td><td>Mengambil satu data lalu menyisipkannya ke posisi yang tepat pada bagian terurut</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <details class="more-analogi">
+      <summary>Lihat analogi untuk ketiga algoritma pengurutan</summary>
+      <ul>
+        <li><b>Bubble sort:</b> gelembung paling besar naik ke permukaan air.</li>
+        <li><b>Selection sort:</b> memilih siswa paling pendek untuk berdiri di barisan terdepan.</li>
+        <li><b>Insertion sort:</b> merapikan kartu permainan di tangan dengan menyisipkannya ke tempat yang pas.</li>
+      </ul>
+    </details>
+
+    <p style="margin-top:12px"><b>Contoh bubble sort pada data <code>5, 2, 4, 1</code>:</b></p>
+    <ul style="margin:6px 0 12px;color:var(--ink-soft)">
+      <li>Putaran 1 menghasilkan <code>2, 4, 1, 5</code>.</li>
+      <li>Putaran 2 menghasilkan <code>2, 1, 4, 5</code>.</li>
+      <li>Putaran 3 menghasilkan <code>1, 2, 4, 5</code>.</li>
+    </ul>
+
+    <div id="anim_bubble"></div>
+
+    <div class="analogi-note"><b>Efisiensi algoritma:</b> untuk masalah yang sama, algoritma dengan langkah lebih sedikit lebih efisien—seperti memilih jalan pintas yang tetap aman sampai tujuan.</div>
+  </div>
+
+  <!-- 2.5 & 2.6 -->
+  <div class="card">
+    <h2>2.5 Pseudocode dan 2.6 Tiga Struktur Dasar</h2>
+    <p><b>Pseudocode</b> adalah rancangan program dalam bahasa mirip kode yang mudah dibaca manusia sebelum diterjemahkan ke bahasa pemrograman—ibarat sketsa rumah sebelum dibangun. <b>Variabel</b> adalah tempat menyimpan nilai yang dapat berubah, seperti toples berlabel yang isinya bisa diganti.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Kata Kunci</th><th>Arti dalam Algoritma</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>MULAI</code>, <code>SELESAI</code></td><td>Menandai awal dan akhir algoritma</td></tr>
+          <tr><td><code>BACA</code></td><td>Menerima data masukan (input)</td></tr>
+          <tr><td><code>TULIS</code></td><td>Menampilkan hasil keluaran (output)</td></tr>
+          <tr><td><code>←</code></td><td>Mengisi atau memperbarui nilai ke dalam variabel</td></tr>
+          <tr><td><code>JIKA … MAKA … JIKA TIDAK</code></td><td>Memilih langkah berdasarkan kondisi (percabangan)</td></tr>
+          <tr><td><code>SELAMA</code>, <code>UNTUK</code></td><td>Mengulang serangkaian langkah (perulangan)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Tiga Struktur Dasar Pemrograman</h3>
+    <div class="grid-3">
+      <div class="mini-card">
+        <h4>1. Sekuensial</h4>
+        <p class="small">Dijalankan berurutan dari atas ke bawah. <em>(Seperti memakai kaus kaki lalu sepatu.)</em></p>
+        <pre class="code" style="font-size:12px;padding:10px 12px">MULAI
+  BACA panjang, lebar
+  luas ← panjang × lebar
+  TULIS luas
+SELESAI</pre>
+      </div>
+      <div class="mini-card">
+        <h4>2. Percabangan</h4>
+        <p class="small">Memilih jalur sesuai syarat. <em>(Seperti jalan bercabang.)</em></p>
+        <pre class="code" style="font-size:12px;padding:10px 12px">MULAI
+  BACA total
+  JIKA total ≥ 50000 MAKA
+    diskon ← total × 10 / 100
+  JIKA TIDAK
+    diskon ← 0
+  AKHIR JIKA
+  TULIS total - diskon
+SELESAI</pre>
+        <p class="small">Contoh: <code>total = 60000</code> → diskon <code>6000</code>, bayar <code>54000</code>.</p>
+      </div>
+      <div class="mini-card">
+        <h4>3. Perulangan</h4>
+        <p class="small">Mengulang langkah sampai batas terpenuhi. <em>(Seperti menghitung tasbih.)</em></p>
+        <pre class="code" style="font-size:12px;padding:10px 12px">MULAI
+  jumlah ← 0
+  UNTUK i ← 1 SAMPAI 5
+    jumlah ← jumlah + i
+  AKHIR UNTUK
+  TULIS jumlah
+SELESAI</pre>
+        <p class="small">Keluaran akhir: <code>15</code>.</p>
+      </div>
+    </div>
+
+    <!-- 2.7 -->
+    <h3>2.7 Menelusuri (Tracing) dan Memperbaiki Kesalahan (Debugging)</h3>
+    <p><b>Tracing</b> adalah mencatat nilai variabel langkah demi langkah seperti mencatat saldo setiap kali menabung. Pada contoh perulangan di atas, nilai <code>jumlah</code> berubah berturut-turut menjadi <code>1, 3, 6, 10, 15</code>. <b>Debugging</b> adalah mencari dan memperbaiki kesalahan logika atau penulisan, misalnya syarat percabangan terbalik atau langkah yang tertinggal—ibarat dokter mencari penyebab sakit.</p>
+
+    <div class="lab-box">
+      <p class="lab-title">🧪 Lab Interaktif: Tracing Perulangan <code>jumlah</code></p>
+      <p class="small">Ubah batas akhir <code>N</code> untuk melihat bagaimana variabel <code>jumlah</code> berubah pada setiap putaran <code>i</code>.</p>
+      <div class="lab-controls">
+        <label for="traceN" class="small" style="font-weight:600;color:var(--ink)">Batas N (1–10):</label>
+        <input type="number" id="traceN" min="1" max="10" value="5" style="width:80px">
+        <button type="button" class="btn primary sm" id="runTraceBtn">Jalankan Tracing</button>
+      </div>
+      <div class="table-wrap" style="margin:8px 0 0">
+        <table>
+          <thead><tr><th>Putaran (<code>i</code>)</th><th>Perhitungan</th><th>Nilai <code>jumlah</code></th></tr></thead>
+          <tbody id="traceBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="chapter-pager">
+    <button type="button" class="btn ghost" data-page="bab1">← Bab 1: Berpikir Komputasional</button>
+    <button type="button" class="btn primary" data-page="bab3">Lanjut ke Bab 3: Sistem Komputer &amp; OS →</button>
+  </div>
+</section>
+
+<!-- ═══════════════ BAB 3 ═══════════════ -->
+<section class="page" id="p-bab3" hidden>
+  <div class="card">
+    <span class="sec-badge">Bab 3 · Pertemuan 5 dan 6</span>
+    <h1>Sistem Komputer dan Sistem Operasi</h1>
+    <p>Pada bab ini kita melihat arsitektur dalam komputer (model Von Neumann), alur Input–Process–Output (IPO), cara komputer menyimpan informasi dalam bilangan biner, serta peran sistem operasi sebagai pengelola seluruh sumber daya perangkat.</p>
+  </div>
+
+  <!-- 3.1 -->
+  <div class="card">
+    <h2>3.1 Model Von Neumann</h2>
+    <p>Pada model Von Neumann, <b>program dan data disimpan di memori yang sama</b>, lalu diambil dan diproses secara berurutan oleh CPU.</p>
+    <div class="analogi-note"><b>Analogi utama:</b> dapur dengan satu rak yang menyimpan buku resep (program) sekaligus bahan masakan (data).</div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Komponen &amp; Contoh</th><th>Fungsi Utama</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Input (papan ketik, kamera)</td><td>Memasukkan data dan perintah ke komputer</td></tr>
+          <tr><td>CPU</td><td>Mengolah seluruh instruksi program</td></tr>
+          <tr><td>Unit Kendali (CU)</td><td>Mengatur urutan kerja dan aliran data antarbagian</td></tr>
+          <tr><td>Unit Aritmetika Logika (ALU)</td><td>Melakukan perhitungan matematika dan perbandingan logika</td></tr>
+          <tr><td>Register</td><td>Penyimpanan sangat cepat dan kecil di dalam CPU</td></tr>
+          <tr><td>RAM</td><td>Menyimpan sementara program &amp; data yang sedang dipakai</td></tr>
+          <tr><td>Penyimpanan (SSD, harddisk)</td><td>Menyimpan berkas dan program dalam jangka panjang</td></tr>
+          <tr><td>Output (monitor, printer)</td><td>Menampilkan hasil pengolahan kepada pengguna</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <details class="more-analogi">
+      <summary>Lihat analogi dapur untuk komponen Von Neumann</summary>
+      <ul>
+        <li><b>Input:</b> pintu tempat bahan masakan masuk.</li>
+        <li><b>CPU:</b> koki utama.</li>
+        <li><b>CU:</b> kepala dapur yang membagi giliran kerja.</li>
+        <li><b>ALU:</b> alat timbang dan kalkulator hitung bahan.</li>
+        <li><b>Register:</b> tangan koki yang memegang bumbu yang sedang dipakai detik itu.</li>
+        <li><b>RAM:</b> meja dapur untuk menaruh bahan yang sedang diolah.</li>
+        <li><b>SSD / harddisk:</b> gudang penyimpanan jangka panjang.</li>
+        <li><b>Output:</b> meja saji untuk menghidangkan masakan.</li>
+      </ul>
+    </details>
+
+    <div class="info-callout">
+      <b>RAM vs ROM:</b> isi <b>RAM</b> hilang saat aliran listrik dimatikan (seperti papan tulis yang dihapus), sedangkan <b>ROM</b> menyimpan instruksi awal perangkat secara tetap (seperti prasasti batu).
+    </div>
+
+    <div id="anim_vonneumann"></div>
+  </div>
+
+  <!-- 3.2 -->
+  <div class="card">
+    <h2>3.2 Alur Input, Process, Output &amp; Siklus CPU</h2>
+    <p>Hampir semua aktivitas digital mengikuti pola tiga tahap: menerima masukan, mengolahnya, dan menghasilkan keluaran.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Aktivitas</th><th>Input</th><th>Proses</th><th>Output</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Mengetik pesan</td><td>Sentuhan layar / tombol ketik</td><td>CPU mengolah kode huruf</td><td>Huruf tampil di layar</td></tr>
+          <tr><td>Memotret</td><td>Cahaya yang masuk ke sensor kamera</td><td>Data gambar diolah &amp; dikompresi</td><td>Foto tampil di layar</td></tr>
+          <tr><td>Memutar video</td><td>Klik tombol putar</td><td>Berkas video diterjemahkan</td><td>Gambar bergerak dan suara</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="analogi-note"><b>Siklus kerja CPU:</b> <b>ambil</b> instruksi (fetch) → <b>terjemahkan</b> (decode) → <b>jalankan</b> (execute)—seperti membaca resep, memahaminya, lalu memasak.</div>
+  </div>
+
+  <!-- 3.3 -->
+  <div class="card">
+    <h2>3.3 Bilangan Biner dan Ukuran Data <span class="tag-pengayaan">Pengayaan</span></h2>
+    <p>Di tingkat perangkat keras, komputer hanya mengenal dua keadaan listrik: <code>0</code> (mati) dan <code>1</code> (nyala)—persis seperti sakelar lampu.</p>
+    <p><b>Contoh konversi:</b> bilangan desimal <code>13</code> terdiri dari bobot <code>8 + 4 + 0 + 1</code>, sehingga dalam biner ditulis <code>1101</code> (seperti membayar pas dengan pecahan tertentu).</p>
+    <p><b>Satuan ukuran data:</b> <code>1 byte = 8 bit</code>. Secara umum dalam sistem komputer: <code>1 KB = 1.024 byte</code>, <code>1 MB = 1.024 KB</code>, dan <code>1 GB = 1.024 MB</code>—ibarat susunan huruf → halaman → buku → rak buku.</p>
+
+    <div id="anim_biner"></div>
+
+    <!-- Lab Sakelar Biner 8-bit -->
+    <div class="lab-box">
+      <p class="lab-title">🧪 Lab Interaktif: Sakelar Biner 8-bit</p>
+      <p class="small">Klik tiap sakelar di bawah untuk menyalakan (<code>1</code>) atau mematikan (<code>0</code>) bit, atau masukkan angka desimal <code>0–255</code>.</p>
+      <div class="lab-controls">
+        <label for="decInput" class="small" style="font-weight:600;color:var(--ink)">Desimal:</label>
+        <input type="number" id="decInput" min="0" max="255" value="13" style="width:90px">
+        <button type="button" class="btn primary sm" id="applyDecBtn">Terapkan</button>
+        <button type="button" class="btn ghost sm" onclick="setBinaryValue(13)">Preset 13 (1101)</button>
+        <button type="button" class="btn ghost sm" onclick="setBinaryValue(42)">Preset 42</button>
+        <button type="button" class="btn ghost sm" onclick="setBinaryValue(0)">Reset 0</button>
+      </div>
+      <div class="bit-grid" id="bitGrid"></div>
+      <div class="bit-readout">
+        <div>Biner 8-bit: <code id="binFull" style="font-size:15px">00001101</code> (ringkas: <code id="binShort">1101</code>)</div>
+        <div>Jumlah: <b id="binCalc">8 + 4 + 1 = 13</b></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3.4 -->
+  <div class="card">
+    <h2>3.4 Sistem Operasi</h2>
+    <p>Sistem operasi (OS) adalah perangkat lunak utama yang mengelola seluruh perangkat keras dan menjadi perantara antara pengguna dengan mesin—ibarat seorang manajer gedung.</p>
+
+    <div class="grid-2">
+      <div class="table-wrap" style="margin:0">
+        <table>
+          <thead><tr><th>Jenis Perangkat</th><th>Contoh Sistem Operasi</th></tr></thead>
+          <tbody>
+            <tr><td>Komputer</td><td>Windows, Linux, macOS</td></tr>
+            <tr><td>Ponsel</td><td>Android, iOS</td></tr>
+            <tr><td>Server</td><td>Linux Server, Windows Server</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap" style="margin:0">
+        <table>
+          <thead><tr><th>Fungsi OS</th><th>Contoh Sehari-hari</th></tr></thead>
+          <tbody>
+            <tr><td>Mengelola berkas</td><td>Menata folder tugas</td></tr>
+            <tr><td>Mengelola memori</td><td>Membagi RAM saat beberapa aplikasi terbuka</td></tr>
+            <tr><td>Mengelola proses</td><td>Memutar musik sambil mengetik dokumen</td></tr>
+            <tr><td>Mengelola perangkat</td><td>Menghubungkan perintah cetak ke printer</td></tr>
+            <tr><td>Mengatur keamanan</td><td>Kata sandi dan izin akses pengguna</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <details class="more-analogi">
+      <summary>Lihat analogi untuk jenis dan fungsi sistem operasi</summary>
+      <ul>
+        <li><b>OS Komputer / Ponsel / Server:</b> pengelola kantor / asisten pribadi di saku / pengelola gedung untuk banyak penyewa.</li>
+        <li><b>Mengelola berkas:</b> petugas arsip perpustakaan.</li>
+        <li><b>Mengelola memori:</b> pembagi ruang meja di ruang belajar.</li>
+        <li><b>Mengelola proses:</b> guru yang membagi giliran bicara di kelas.</li>
+        <li><b>Mengelola perangkat:</b> penerjemah antara komputer dan alat luar (seperti printer).</li>
+        <li><b>Mengatur keamanan:</b> penjaga pintu gedung.</li>
+      </ul>
+    </details>
+
+    <div class="info-callout">
+      <b>Urutan lapisan kerja:</b> Pengguna → Aplikasi → Sistem Operasi → Perangkat Keras <em>(seperti pembeli → pelayan → pengelola dapur → kompor)</em>.
+    </div>
+
+    <p style="margin-top:12px"><b>Penjadwalan proses <span class="tag-pengayaan" style="margin-left:0">Pengayaan</span>:</b> metode <em>first come, first served</em> melayani tugas sesuai urutan kedatangan (seperti antrean kantin), sedangkan metode <em>prioritas</em> mendahulukan tugas yang paling mendesak (seperti ruang gawat darurat).</p>
+    <p><b>Lisensi &amp; etika:</b> selalu gunakan perangkat lunak legal. Perangkat lunak <b>sumber terbuka</b> (<em>open source</em>) mengizinkan kodenya dipelajari dan dikembangkan sesuai lisensi—ibarat resep yang dibagikan dengan aturan pakai yang jelas.</p>
+  </div>
+
+  <div class="chapter-pager">
+    <button type="button" class="btn ghost" data-page="bab2">← Bab 2: Algoritma &amp; Pseudocode</button>
+    <button type="button" class="btn primary" data-page="evaluasi">Lanjut ke Evaluasi &amp; Rangkuman →</button>
+  </div>
+</section>
+
+<!-- ═══════════════ EVALUASI ═══════════════ -->
+<section class="page" id="p-evaluasi" hidden>
+  <div class="card">
+    <span class="sec-badge">Rangkuman &amp; Uji Pemahaman</span>
+    <h1>Evaluasi Modul 1</h1>
+    <p class="muted">Periksa kembali inti materi, kerjakan kuis pilihan ganda instan, dan tulis jawabanmu untuk 6 soal uji pemahaman buku pegangan. Jawaban uraian tersimpan otomatis di perangkat ini.</p>
+  </div>
+
+  <div class="card">
+    <h2>Rangkuman Materi</h2>
+    <ul class="check-list">
+      <li>Masalah besar dipecah (dekomposisi), dicari polanya, disaring hal pentingnya (abstraksi), lalu disusun langkahnya (algoritma).</li>
+      <li>Data yang berkualitas harus lengkap, konsisten, akurat, dan tidak ganda.</li>
+      <li>Pseudocode memakai tiga struktur dasar: sekuensial, percabangan, dan perulangan.</li>
+      <li>Komputer mengolah input menjadi output berdasarkan model Von Neumann, dengan sistem operasi sebagai pengelolanya.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
+      <h2 style="margin:0">Kuis Cepat Pilihan Ganda</h2>
+      <span id="m1quiz_score" class="anim-badge">Skor: 0 / 8 (0 terjawab)</span>
+    </div>
+    <div id="m1quiz"></div>
+  </div>
+
+  <div class="card">
+    <h2>Uji Pemahaman (6 Soal Buku Pegangan)</h2>
+    <p class="muted">Tuliskan jawabanmu dengan bahasamu sendiri. Semua jawaban tersimpan otomatis di browser dan dapat disalin sekaligus untuk dikirim ke guru.</p>
+
+    <form id="m1essay" onsubmit="return false" style="margin-top:14px">
+      <div class="eval-q">
+        <label for="eq1">1. Uraikan masalah antrean perpustakaan menjadi tiga bagian kecil.</label>
+        <textarea id="eq1" data-qkey="q1" data-qlabel="Uraikan masalah antrean perpustakaan menjadi tiga bagian kecil." placeholder="Tulis jawabanmu di sini..."></textarea>
+        <details class="more-analogi"><summary>Petunjuk berpikir</summary><ul><li>Terapkan dekomposisi: pikirkan dari sisi alur kedatangan/pengambilan buku, pencatatan peminjaman petugas, dan tata letak/jadwal layanan.</li></ul></details>
+      </div>
+
+      <div class="eval-q">
+        <label for="eq2">2. Struktur data apa yang cocok untuk daftar nilai satu kelas? Jelaskan.</label>
+        <textarea id="eq2" data-qkey="q2" data-qlabel="Struktur data apa yang cocok untuk daftar nilai satu kelas? Jelaskan." placeholder="Tulis jawabanmu di sini..."></textarea>
+        <details class="more-analogi"><summary>Petunjuk berpikir</summary><ul><li>Apakah hanya butuh daftar satu kolom (array/list) atau butuh kolom nama, kelas, dan nilai sekaligus (tabel)? Sebutkan alasannya.</li></ul></details>
+      </div>
+
+      <div class="eval-q">
+        <label for="eq3">3. Urutkan <code>8, 3, 6, 1</code> dengan bubble sort.</label>
+        <textarea id="eq3" data-qkey="q3" data-qlabel="Urutkan 8, 3, 6, 1 dengan bubble sort." placeholder="Tuliskan hasil Putaran 1, Putaran 2, dan Putaran 3..."></textarea>
+        <details class="more-analogi"><summary>Petunjuk berpikir</summary><ul><li>Bandingkan sepasang angka bersebelahan dari kiri ke kanan di tiap putaran. Pada Putaran 1, angka <code>8</code> akan berpindah paling kanan.</li></ul></details>
+      </div>
+
+      <div class="eval-q">
+        <label for="eq4">4. Tulis pseudocode untuk menentukan bilangan ganjil atau genap.</label>
+        <textarea id="eq4" data-qkey="q4" data-qlabel="Tulis pseudocode untuk menentukan bilangan ganjil atau genap." placeholder="MULAI ... SELESAI"></textarea>
+        <details class="more-analogi"><summary>Petunjuk berpikir</summary><ul><li>Gunakan <code>BACA bilangan</code>, struktur percabangan <code>JIKA ... MAKA ... JIKA TIDAK</code>, dan uji sisa pembagian dengan <code>2</code> (<code>mod 2 = 0</code> → genap).</li></ul></details>
+      </div>
+
+      <div class="eval-q">
+        <label for="eq5">5. Sebutkan input, proses, dan output pada mesin ATM.</label>
+        <textarea id="eq5" data-qkey="q5" data-qlabel="Sebutkan input, proses, dan output pada mesin ATM." placeholder="Input: ... | Proses: ... | Output: ..."></textarea>
+        <details class="more-analogi"><summary>Petunjuk berpikir</summary><ul><li>Bayangkan saat kamu mengambil uang: apa yang dimasukkan, apa yang diperiksa/dihitung sistem bank, dan apa yang keluar dari mesin?</li></ul></details>
+      </div>
+
+      <div class="eval-q">
+        <label for="eq6">6. Apa yang terjadi jika komputer tidak memiliki sistem operasi?</label>
+        <textarea id="eq6" data-qkey="q6" data-qlabel="Apa yang terjadi jika komputer tidak memiliki sistem operasi?" placeholder="Tulis jawabanmu di sini..."></textarea>
+        <details class="more-analogi"><summary>Petunjuk berpikir</summary><ul><li>Ingat urutan lapisan: Pengguna → Aplikasi → Sistem Operasi → Perangkat Keras. Tanpa OS, apakah aplikasi dan perangkat keras bisa saling terhubung?</li></ul></details>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:10px">
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <button type="button" class="btn primary" id="m1essay_copy">📋 Salin Semua Jawaban</button>
+          <button type="button" class="btn ghost" id="m1essay_reset">Hapus Jawaban</button>
+        </div>
+        <span id="m1essay_status" class="small"></span>
+      </div>
+    </form>
+  </div>
+
+  <div class="chapter-pager">
+    <button type="button" class="btn ghost" data-page="bab3">← Bab 3: Sistem Komputer &amp; OS</button>
+    <button type="button" class="btn primary" data-page="home">Kembali ke Beranda</button>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <span class="status-dot" id="cfgStatusDot"></span>
+      <span id="cfgStatusText">TA 2026/2027 (default)</span>
+      <span> · Buku Pegangan Siswa Modul 1</span>
+    </div>
+    <button type="button" class="footer-btn" onclick="openBackendModal()">⚙ Tahun Ajaran (Back-end)</button>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="backendModal" hidden onclick="if(event.target===this) closeBackendModal()">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="bmTitle">
+    <h3 id="bmTitle" style="margin-top:0">Pengaturan Back-end Tahun Ajaran</h3>
+    <p class="muted">Tahun ajaran dan semester diperbarui otomatis dari <b>Google Apps Script (Code.gs)</b> atau file <b>config.json</b> lokal tanpa mengedit file HTML modul.</p>
+    <div style="margin:12px 0">
+      <label for="backendUrlInput" style="display:block;font-size:13px;font-weight:600;margin-bottom:5px">URL Web App Code.gs (opsional, akhiran /exec)</label>
+      <input type="text" id="backendUrlInput" placeholder="https://script.google.com/macros/s/.../exec" style="width:100%">
+    </div>
+    <p class="small" id="backendSaveMsg" style="min-height:18px"></p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:14px">
+      <a class="btn ghost sm" id="backendAdminLink" href="#" target="_blank" rel="noopener" hidden>Buka Panel Admin ↗</a>
+      <div style="display:flex;gap:8px;margin-left:auto">
+        <button type="button" class="btn ghost sm" onclick="closeBackendModal()">Tutup</button>
+        <button type="button" class="btn primary sm" onclick="saveBackendUrl()">Simpan &amp; Sinkronkan</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const APP_CONFIG = {"modulId": 1, "titleShort": "Berpikir Komputasional dan Sistem Komputer", "defaultTahunAjaran": "2026/2027", "defaultSemester": "Gasal", "defaultSekolah": "MAN Kendal", "defaultMapel": "Informatika Kelas X (Fase E)", "configFile": "config.json", "backendUrl": ""};
+
+const ACTIVE_CONFIG = {
+  tahunAjaran: APP_CONFIG.defaultTahunAjaran,
+  semester: APP_CONFIG.defaultSemester,
+  sekolah: APP_CONFIG.defaultSekolah,
+  mapel: APP_CONFIG.defaultMapel,
+  source: 'default'
+};
+
+function applyConfigToDOM(cfg, sourceName) {
+  if (!cfg || typeof cfg !== 'object') return;
+  const modKey = String(APP_CONFIG.modulId);
+  const modData = (cfg.modul && cfg.modul[modKey]) ? cfg.modul[modKey] : {};
+  ACTIVE_CONFIG.tahunAjaran = cfg.tahunAjaran || ACTIVE_CONFIG.tahunAjaran;
+  ACTIVE_CONFIG.semester = modData.semester || cfg['semester' + modKey] || cfg.semester || ACTIVE_CONFIG.semester;
+  ACTIVE_CONFIG.sekolah = cfg.sekolah || ACTIVE_CONFIG.sekolah;
+  ACTIVE_CONFIG.mapel = cfg.mapel || ACTIVE_CONFIG.mapel;
+  ACTIVE_CONFIG.source = sourceName || ACTIVE_CONFIG.source;
+
+  const metaFull = `${ACTIVE_CONFIG.mapel} · ${ACTIVE_CONFIG.sekolah} · Semester ${ACTIVE_CONFIG.semester} ${ACTIVE_CONFIG.tahunAjaran}`;
+  document.querySelectorAll('[data-bind="tahunAjaran"]').forEach(el => el.textContent = ACTIVE_CONFIG.tahunAjaran);
+  document.querySelectorAll('[data-bind="semester"]').forEach(el => el.textContent = ACTIVE_CONFIG.semester);
+  document.querySelectorAll('[data-bind="sekolah"]').forEach(el => el.textContent = ACTIVE_CONFIG.sekolah);
+  document.querySelectorAll('[data-bind="mapel"]').forEach(el => el.textContent = ACTIVE_CONFIG.mapel);
+  document.querySelectorAll('[data-bind="metaLine"]').forEach(el => el.textContent = metaFull);
+  document.title = `Modul ${APP_CONFIG.modulId}: ${APP_CONFIG.titleShort} (${ACTIVE_CONFIG.tahunAjaran})`;
+
+  const dot = document.getElementById('cfgStatusDot');
+  const lbl = document.getElementById('cfgStatusText');
+  if (dot && lbl) {
+    dot.classList.toggle('live', ACTIVE_CONFIG.source !== 'default');
+    lbl.textContent = `TA ${ACTIVE_CONFIG.tahunAjaran} (${ACTIVE_CONFIG.source})`;
+  }
+}
+
+function fetchJSONP(url) {
+  return new Promise((resolve, reject) => {
+    const cb = '__cfgCb_' + Date.now() + '_' + Math.floor(Math.random() * 1e5);
+    const script = document.createElement('script');
+    const sep = url.includes('?') ? '&' : '?';
+    const timer = setTimeout(() => { cleanup(); reject(new Error('timeout')); }, 5000);
+    function cleanup() {
+      clearTimeout(timer);
+      if (script.parentNode) script.parentNode.removeChild(script);
+      delete window[cb];
+    }
+    window[cb] = (data) => { cleanup(); resolve(data); };
+    script.onerror = () => { cleanup(); reject(new Error('jsonp error')); };
+    script.src = `${url}${sep}api=config&callback=${cb}&t=${Date.now()}`;
+    document.head.appendChild(script);
+  });
+}
+
+async function loadAppConfig() {
+  if (window.__SERVER_CONFIG__) {
+    applyConfigToDOM(window.__SERVER_CONFIG__, 'Apps Script');
+    return;
+  }
+  if (window.google && google.script && google.script.run && typeof google.script.run.getConfig === 'function') {
+    google.script.run.withSuccessHandler(cfg => applyConfigToDOM(cfg, 'Apps Script')).getConfig();
+    return;
+  }
+  const params = new URLSearchParams(location.search);
+  if (params.get('ta') || params.get('sem')) {
+    applyConfigToDOM({
+      tahunAjaran: params.get('ta') || ACTIVE_CONFIG.tahunAjaran,
+      semester: params.get('sem') || ACTIVE_CONFIG.semester
+    }, 'URL param');
+    return;
+  }
+  const savedBackend = localStorage.getItem('informatika_backend_url') || '';
+  const targetUrl = (APP_CONFIG.backendUrl || savedBackend).trim();
+  if (targetUrl) {
+    const sep = targetUrl.includes('?') ? '&' : '?';
+    try {
+      const res = await fetch(`${targetUrl}${sep}api=config&t=${Date.now()}`, { cache: 'no-store' });
+      if (res.ok) {
+        const data = await res.json();
+        applyConfigToDOM(data, 'server');
+        return;
+      }
+    } catch (_) {
+      try {
+        const data = await fetchJSONP(targetUrl);
+        applyConfigToDOM(data, 'server');
+        return;
+      } catch (__) {}
+    }
+  }
+  if (APP_CONFIG.configFile && location.protocol.startsWith('http')) {
+    try {
+      const res = await fetch(`${APP_CONFIG.configFile}?t=${Date.now()}`, { cache: 'no-store' });
+      if (res.ok) {
+        const data = await res.json();
+        applyConfigToDOM(data, 'config.json');
+        return;
+      }
+    } catch (_) {}
+  }
+  applyConfigToDOM(ACTIVE_CONFIG, 'default');
+}
+
+const PAGE_ORDER = ['home', 'bab1', 'bab2', 'bab3', 'evaluasi'];
+function showPage(id, pushHash = true) {
+  if (!PAGE_ORDER.includes(id)) id = 'home';
+  document.querySelectorAll('.page').forEach(sec => { sec.hidden = (sec.id !== 'p-' + id); });
+  document.querySelectorAll('.nav-tab').forEach(btn => {
+    const active = btn.dataset.page === id;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-current', active ? 'page' : 'false');
+  });
+  Object.values(ANIM_REGISTRY).forEach(ctrl => { if (ctrl.page && ctrl.page !== id) ctrl.pause(); });
+  if (pushHash) {
+    try { history.replaceState(null, '', '#' + id); } catch (_) {}
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+const ANIM_REGISTRY = {};
+const DONE_KEY = 'modul' + APP_CONFIG.modulId + '_v2_anim_done';
+let DONE_ANIMS = {};
+try { DONE_ANIMS = JSON.parse(localStorage.getItem(DONE_KEY) || '{}'); } catch (_) {}
+
+function updateAnimProgress() {
+  const total = Object.keys(ANIM_REGISTRY).length;
+  const done = Object.keys(ANIM_REGISTRY).filter(k => DONE_ANIMS[k]).length;
+  const el = document.getElementById('homeAnimProg');
+  if (el) el.textContent = `Animasi selesai diputar: ${done} dari ${total}`;
+  const bar = document.getElementById('homeAnimBar');
+  if (bar) bar.style.width = total ? `${Math.round(done / total * 100)}%` : '0%';
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function mountStepAnim(mountId, cfg) {
+  const host = document.getElementById(mountId);
+  if (!host) return;
+  const total = cfg.steps.length;
+  const svgClass = cfg.svgClass ? `anim-svg ${cfg.svgClass}` : 'anim-svg';
+  const intervalMs = cfg.intervalMs || 3200;
+
+  host.className = 'anim-card';
+  host.innerHTML = `
+    <div class="anim-head">
+      <span class="anim-badge">${escapeHtml(cfg.badge || '🎬 Animasi Analogi')}</span>
+      <span class="anim-done-pill" id="${mountId}_done" ${DONE_ANIMS[mountId] ? '' : 'hidden'}>✔ Sudah selesai</span>
+    </div>
+    <h4 class="anim-title">${escapeHtml(cfg.title)}</h4>
+    <p class="anim-sub">${escapeHtml(cfg.subtitle || 'Tekan PLAY untuk melihat urutan langkahnya, atau atur langkah secara manual.')}</p>
+    <div class="astage">
+      <svg id="${mountId}_svg" class="${svgClass}" viewBox="${cfg.viewBox || '0 0 320 260'}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(cfg.title)}">
+        ${cfg.svg}
+      </svg>
+    </div>
+    <div class="astep">
+      <b id="${mountId}_ind">Langkah 0 dari ${total}</b>
+      <span id="${mountId}_title">Tekan PLAY untuk memulai</span>
+    </div>
+    <div class="pbar"><div id="${mountId}_bar"></div></div>
+    <p class="adesc" id="${mountId}_desc">Animasi akan menampilkan ${total} langkah analogi secara berurutan.</p>
+    <div class="actrl">
+      <button type="button" class="btn ghost" id="${mountId}_prev">⏮ Langkah Sebelumnya</button>
+      <button type="button" class="btn primary" id="${mountId}_play">▶ Play</button>
+      <button type="button" class="btn warn" id="${mountId}_pause">⏸ Pause</button>
+      <button type="button" class="btn ghost" id="${mountId}_restart">🔄 Restart</button>
+      <button type="button" class="btn ghost" id="${mountId}_next">Langkah Berikutnya ⏭</button>
+    </div>
+    <div class="aresult" id="${mountId}_res" hidden>
+      <h4>${escapeHtml(cfg.codeTitle || '🧩 Ringkasan Konsep')}</h4>
+      <pre class="code">${escapeHtml(cfg.code)}</pre>
+      <p class="core">${cfg.core}</p>
+      <button type="button" class="btn primary" id="${mountId}_relBtn">${escapeHtml(cfg.relTitle || '🔍 Lihat Hubungan dengan Konsep')}</button>
+      <div class="rel-box" id="${mountId}_relBox" hidden>
+        ${cfg.rel.map(([k, v]) => `<div class="rel-item"><code>${escapeHtml(k)}</code><span>${escapeHtml(v)}</span></div>`).join('')}
+      </div>
+    </div>
+  `;
+
+  const svg = document.getElementById(`${mountId}_svg`);
+  const ind = document.getElementById(`${mountId}_ind`);
+  const tEl = document.getElementById(`${mountId}_title`);
+  const bar = document.getElementById(`${mountId}_bar`);
+  const desc = document.getElementById(`${mountId}_desc`);
+  const prevBtn = document.getElementById(`${mountId}_prev`);
+  const nextBtn = document.getElementById(`${mountId}_next`);
+  const res = document.getElementById(`${mountId}_res`);
+  const relBox = document.getElementById(`${mountId}_relBox`);
+  const donePill = document.getElementById(`${mountId}_done`);
+
+  let cur = 0, timer = null;
+  function setStep(n) {
+    cur = Math.max(0, Math.min(total, n));
+    const stepClasses = Array.from({ length: cur }, (_, i) => 's' + (i + 1)).join(' ');
+    const baseCls = cfg.svgClass ? `anim-svg ${cfg.svgClass}` : 'anim-svg';
+    const pausedCls = svg.classList.contains('paused') ? ' paused' : '';
+    svg.setAttribute('class', `${baseCls}${stepClasses ? ' ' + stepClasses : ''}${pausedCls}`);
+    ind.textContent = `Langkah ${cur} dari ${total}`;
+    bar.style.width = `${(cur / total) * 100}%`;
+    tEl.textContent = cur ? cfg.steps[cur - 1].t : 'Tekan PLAY untuk memulai';
+    desc.textContent = cur ? cfg.steps[cur - 1].d : `Animasi akan menampilkan ${total} langkah analogi secara berurutan.`;
+    prevBtn.disabled = cur === 0;
+    nextBtn.disabled = cur === total;
+    res.hidden = cur < total;
+    if (cur === total) {
+      DONE_ANIMS[mountId] = true;
+      try { localStorage.setItem(DONE_KEY, JSON.stringify(DONE_ANIMS)); } catch (_) {}
+      donePill.hidden = false;
+      updateAnimProgress();
+    }
+    if (typeof cfg.onStep === 'function') cfg.onStep(cur, svg);
+  }
+  function pause() {
+    if (timer) { clearInterval(timer); timer = null; }
+    svg.classList.add('paused');
+  }
+  function play() {
+    if (timer) return;
+    svg.classList.remove('paused');
+    if (cur >= total) setStep(0);
+    if (cur === 0) setStep(1);
+    timer = setInterval(() => {
+      if (cur < total) setStep(cur + 1);
+      if (cur >= total) { clearInterval(timer); timer = null; }
+    }, intervalMs);
+  }
+  function restart() {
+    pause(); relBox.hidden = true; setStep(0);
+    setTimeout(play, 260);
+  }
+  function step(d) {
+    pause(); svg.classList.remove('paused'); setStep(cur + d);
+  }
+
+  prevBtn.addEventListener('click', () => step(-1));
+  nextBtn.addEventListener('click', () => step(1));
+  document.getElementById(`${mountId}_play`).addEventListener('click', play);
+  document.getElementById(`${mountId}_pause`).addEventListener('click', pause);
+  document.getElementById(`${mountId}_restart`).addEventListener('click', restart);
+  document.getElementById(`${mountId}_relBtn`).addEventListener('click', () => { relBox.hidden = !relBox.hidden; });
+
+  setStep(0);
+  ANIM_REGISTRY[mountId] = { page: cfg.page || '', pause, play, setStep };
+}
+
+function initQuiz(containerId, questions) {
+  const host = document.getElementById(containerId);
+  if (!host) return;
+  let score = 0;
+  const answered = new Set();
+  const scoreEl = document.getElementById(containerId + '_score');
+
+  host.innerHTML = questions.map((q, qi) => `
+    <div class="quiz-item" data-qi="${qi}">
+      <div class="quiz-q">${qi + 1}. ${escapeHtml(q.q)}</div>
+      <div class="quiz-opts">
+        ${q.opts.map((opt, oi) => `<button type="button" class="quiz-opt" data-qi="${qi}" data-oi="${oi}">${escapeHtml(opt)}</button>`).join('')}
+      </div>
+      <div class="quiz-fb" id="${containerId}_fb_${qi}" hidden></div>
+    </div>
+  `).join('');
+
+  host.addEventListener('click', e => {
+    const btn = e.target.closest('.quiz-opt');
+    if (!btn) return;
+    const qi = Number(btn.dataset.qi);
+    const oi = Number(btn.dataset.oi);
+    if (answered.has(qi)) return;
+    answered.add(qi);
+    const q = questions[qi];
+    const item = btn.closest('.quiz-item');
+    item.querySelectorAll('.quiz-opt').forEach((b, idx) => {
+      b.disabled = true;
+      if (idx === q.ans) b.classList.add('correct');
+      else if (idx === oi) b.classList.add('wrong');
+    });
+    if (oi === q.ans) score++;
+    const fb = document.getElementById(`${containerId}_fb_${qi}`);
+    fb.hidden = false;
+    fb.textContent = (oi === q.ans ? 'Benar. ' : 'Kurang tepat. ') + q.exp;
+    if (scoreEl) scoreEl.textContent = `Skor: ${score} / ${questions.length} (${answered.size} terjawab)`;
+  });
+}
+
+function initEssayStorage(formId, storageKey) {
+  const form = document.getElementById(formId);
+  if (!form) return;
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch (_) {}
+  const fields = form.querySelectorAll('textarea[data-qkey]');
+  fields.forEach(ta => {
+    const k = ta.dataset.qkey;
+    if (saved[k]) ta.value = saved[k];
+    ta.addEventListener('input', () => {
+      saved[k] = ta.value;
+      try { localStorage.setItem(storageKey, JSON.stringify(saved)); } catch (_) {}
+      const status = document.getElementById(formId + '_status');
+      if (status) status.textContent = 'Tersimpan otomatis di perangkat ini.';
+    });
+  });
+  const copyBtn = document.getElementById(formId + '_copy');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', () => {
+      const lines = [
+        `Jawaban Modul ${APP_CONFIG.modulId}: ${APP_CONFIG.titleShort}`,
+        `Tahun Ajaran: ${ACTIVE_CONFIG.tahunAjaran} (Semester ${ACTIVE_CONFIG.semester})`,
+        ''
+      ];
+      fields.forEach((ta, i) => {
+        lines.push(`${i + 1}. ${ta.dataset.qlabel || ''}`);
+        lines.push(`Jawaban: ${ta.value.trim() || '(belum diisi)'}`);
+        lines.push('');
+      });
+      const text = lines.join('\n');
+      const st = document.getElementById(formId + '_status');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          if (st) st.textContent = 'Semua jawaban berhasil disalin ke papan klip.';
+        }).catch(() => fallbackCopy(text, st));
+      } else {
+        fallbackCopy(text, st);
+      }
+    });
+  }
+  function fallbackCopy(text, st) {
+    const tmp = document.createElement('textarea');
+    tmp.value = text; document.body.appendChild(tmp); tmp.select();
+    try { document.execCommand('copy'); } catch (_) {}
+    document.body.removeChild(tmp);
+    if (st) st.textContent = 'Semua jawaban berhasil disalin.';
+  }
+  const resetBtn = document.getElementById(formId + '_reset');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      if (!confirm('Hapus semua jawaban tersimpan di halaman ini?')) return;
+      saved = {};
+      fields.forEach(ta => ta.value = '');
+      try { localStorage.removeItem(storageKey); } catch (_) {}
+      const st = document.getElementById(formId + '_status');
+      if (st) st.textContent = 'Jawaban telah dikosongkan.';
+    });
+  }
+}
+
+function openBackendModal() {
+  const m = document.getElementById('backendModal');
+  if (!m) return;
+  const inp = document.getElementById('backendUrlInput');
+  const activeUrl = (localStorage.getItem('informatika_backend_url') || APP_CONFIG.backendUrl || '').trim();
+  if (inp) inp.value = activeUrl;
+  const adm = document.getElementById('backendAdminLink');
+  if (adm) {
+    if (activeUrl) { adm.hidden = false; adm.href = activeUrl + (activeUrl.includes('?') ? '&' : '?') + 'admin=1'; }
+    else adm.hidden = true;
+  }
+  m.hidden = false;
+}
+function closeBackendModal() {
+  const m = document.getElementById('backendModal');
+  if (m) m.hidden = true;
+}
+function saveBackendUrl() {
+  const inp = document.getElementById('backendUrlInput');
+  if (!inp) return;
+  const val = inp.value.trim();
+  if (val) localStorage.setItem('informatika_backend_url', val);
+  else localStorage.removeItem('informatika_backend_url');
+  const msg = document.getElementById('backendSaveMsg');
+  if (msg) msg.textContent = val ? 'URL disimpan. Menyinkronkan...' : 'URL dihapus. Memakai konfigurasi default/lokal.';
+  loadAppConfig().then(() => {
+    if (msg) msg.textContent = `Status aktif: TA ${ACTIVE_CONFIG.tahunAjaran} (sumber: ${ACTIVE_CONFIG.source})`;
+    const adm = document.getElementById('backendAdminLink');
+    if (adm) {
+      if (val) { adm.hidden = false; adm.href = val + (val.includes('?') ? '&' : '?') + 'admin=1'; }
+      else adm.hidden = true;
+    }
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('[data-page]').forEach(el => {
+    el.addEventListener('click', () => showPage(el.dataset.page));
+  });
+  const initHash = location.hash.replace('#', '');
+  showPage(PAGE_ORDER.includes(initHash) ? initHash : 'home', false);
+  loadAppConfig();
+  if (typeof window.initModulePage === 'function') window.initModulePage();
+  updateAnimProgress();
+});
+
+
+window.initModulePage = function () {
+  // ── 1. Bab 1: Dekomposisi Kue Besar ──
+  mountStepAnim('anim_dekomp', {
+    page: 'bab1',
+    badge: '🎬 Animasi Analogi · Bab 1',
+    title: 'Memotong Kue Besar: Empat Pilar Berpikir Komputasional',
+    subtitle: 'Lihat bagaimana masalah besar (sampah di kantin) diselesaikan langkah demi langkah seperti membagi kue besar.',
+    viewBox: '0 0 320 260',
+    steps: [
+      { t: 'Masalah utuh', d: 'Masalah sampah kantin tampak rumit dan besar jika dipikirkan sekaligus—seperti kue besar yang sulit dimakan utuh.' },
+      { t: 'Dekomposisi (potong kue)', d: 'Masalah dipecah menjadi 3 bagian kecil: jumlah tempat sampah, kebiasaan siswa, dan jadwal piket.' },
+      { t: 'Pengenalan pola', d: 'Kita mengamati kesamaan berulang: sampah selalu menumpuk tepat setelah jam istirahat (seperti awan gelap tanda hujan).' },
+      { t: 'Abstraksi (saring penting)', d: 'Fokus pada hal yang menentukan (jumlah & letak tong sampah), abaikan warna dinding kantin yang tidak memengaruhi masalah.' },
+      { t: 'Algoritma (susun langkah)', d: 'Susun urutan kerja jelas yang siap dijalankan: Kumpulkan → Pilah → Angkut.' }
+    ],
+    svg: `
+      <rect x="14" y="14" width="292" height="232" rx="14" fill="#FFFFFF" stroke="#D9E5EE"/>
+      <!-- Whole cake / 3 split pieces -->
+      <g id="ckP1" class="cake-piece">
+        <rect x="52" y="72" width="68" height="72" rx="10" fill="#CCFBF1" stroke="#0F766E" stroke-width="2"/>
+        <rect x="52" y="72" width="68" height="16" rx="8" fill="#0F766E"/>
+        <text x="86" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="#115E59">Tempat</text>
+        <text x="86" y="125" text-anchor="middle" font-size="11" font-weight="700" fill="#115E59">Sampah</text>
+      </g>
+      <g id="ckP2" class="cake-piece">
+        <rect x="126" y="72" width="68" height="72" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+        <rect x="126" y="72" width="68" height="16" rx="8" fill="#D97706"/>
+        <text x="160" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="#92400E">Kebiasaan</text>
+        <text x="160" y="125" text-anchor="middle" font-size="11" font-weight="700" fill="#92400E">Siswa</text>
+      </g>
+      <g id="ckP3" class="cake-piece">
+        <rect x="200" y="72" width="68" height="72" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+        <rect x="200" y="72" width="68" height="16" rx="8" fill="#0284C7"/>
+        <text x="234" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="#075985">Jadwal</text>
+        <text x="234" y="125" text-anchor="middle" font-size="11" font-weight="700" fill="#075985">Piket</text>
+      </g>
+      <text x="160" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2937">Masalah Sampah Kantin</text>
+      <text x="160" y="60" text-anchor="middle" font-size="11" fill="#6B7280" class="st on-s1 only-s1">Satu masalah besar (utuh)</text>
+      <text x="160" y="60" text-anchor="middle" font-size="11" fill="#0F766E" font-weight="600" class="st on-s2 only-s2">Dekomposisi: dipecah jadi 3 bagian</text>
+      <!-- Pattern badge (s3) -->
+      <g class="st on-s3">
+        <rect x="34" y="162" width="252" height="28" rx="8" fill="#FEF3C7" stroke="#FDE68A"/>
+        <text x="160" y="180" text-anchor="middle" font-size="11" font-weight="600" fill="#92400E">Pola: selalu penuh setelah jam istirahat</text>
+      </g>
+      <!-- Abstraction badge (s4) -->
+      <g class="st on-s4">
+        <rect x="34" y="196" width="252" height="24" rx="7" fill="#F4F2EC" stroke="#E5E2DC"/>
+        <text x="160" y="212" text-anchor="middle" font-size="10.5" fill="#4B5563">Abstraksi: fokus tong sampah · <tspan text-decoration="line-through" fill="#9CA3AF">warna cat</tspan></text>
+      </g>
+      <!-- Algorithm strip (s5) -->
+      <g class="st on-s5">
+        <rect x="34" y="224" width="252" height="18" rx="6" fill="#0F766E"/>
+        <text x="160" y="237" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">1. Kumpulkan  →  2. Pilah  →  3. Angkut</text>
+      </g>
+    `,
+    codeTitle: '🧩 Ringkasan 4 Pilar',
+    code: '1. Dekomposisi     → pecah jadi bagian kecil\n2. Pengenalan Pola → temukan kejadian berulang\n3. Abstraksi       → saring info penting saja\n4. Algoritma       → susun urutan langkah jelas',
+    core: '<b>Inti konsep:</b> Masalah sebesar apa pun menjadi mudah dikelola ketika dipecah, dipahami polanya, disaring intinya, dan disusun langkah berurutannya.',
+    rel: [
+      ['Dekomposisi', 'Memotong kue besar agar mudah dimakan.'],
+      ['Pengenalan Pola', 'Membaca awan gelap sebagai tanda hujan.'],
+      ['Abstraksi', 'Peta rute yang tidak menggambar setiap pohon.'],
+      ['Algoritma', 'Urutan wudu dari awal hingga selesai.']
+    ]
+  });
+
+  // ── 2. Bab 1: Loker Bernomor (Array indeks 0) ──
+  mountStepAnim('anim_array', {
+    page: 'bab1',
+    badge: '🎬 Animasi Analogi · Bab 1',
+    title: 'Loker Bernomor: Mengapa Indeks Array Dimulai dari 0',
+    subtitle: 'Array menyimpan sekumpulan nilai sejenis pada posisi bernomor tetap, dimulai dari indeks 0 seperti lantai dasar.',
+    viewBox: '0 0 320 260',
+    steps: [
+      { t: 'Deretan loker bernomor', d: 'Siapkan 5 loker berjajar untuk nilai 5 siswa. Nomor posisinya dimulai dari 0, bukan 1—seperti lantai dasar sebelum lantai satu.' },
+      { t: 'Mengisi indeks 0, 1, 2', d: 'Masukkan nilai 85 ke loker [0], nilai 90 ke loker [1], dan nilai 78 ke loker [2].' },
+      { t: 'Mengisi sisa loker', d: 'Masukkan nilai 92 ke loker [3] dan nilai 88 ke loker [4]. Seluruh 5 nilai kini tersimpan rapi.' },
+      { t: 'Akses langsung', d: 'Untuk mengambil atau mengubah nilai siswa ke-3, cukup panggil nama array dan nomor posisinya: nilai[2] → 78.' }
+    ],
+    svg: `
+      <rect x="14" y="14" width="292" height="232" rx="14" fill="#FFFFFF" stroke="#D9E5EE"/>
+      <text x="160" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2937">Array: nilai (panjang 5)</text>
+      <text x="160" y="59" text-anchor="middle" font-size="11" fill="#6B7280">Nomor loker (indeks) dimulai dari 0</text>
+      <!-- 5 Lockers -->
+      <g id="lk0">
+        <rect x="28" y="80" width="50" height="86" rx="8" fill="#F4F2EC" stroke="#94A3B8" stroke-width="2"/>
+        <text x="53" y="100" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F766E">[0]</text>
+        <text x="53" y="132" text-anchor="middle" font-size="16" font-weight="800" fill="#1F2937" class="st on-s2">85</text>
+      </g>
+      <g id="lk1">
+        <rect x="82" y="80" width="50" height="86" rx="8" fill="#F4F2EC" stroke="#94A3B8" stroke-width="2"/>
+        <text x="107" y="100" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F766E">[1]</text>
+        <text x="107" y="132" text-anchor="middle" font-size="16" font-weight="800" fill="#1F2937" class="st on-s2">90</text>
+      </g>
+      <g id="lk2">
+        <rect id="lk2Rect" x="136" y="80" width="50" height="86" rx="8" fill="#F4F2EC" stroke="#94A3B8" stroke-width="2"/>
+        <text x="161" y="100" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F766E">[2]</text>
+        <text x="161" y="132" text-anchor="middle" font-size="16" font-weight="800" fill="#1F2937" class="st on-s2">78</text>
+      </g>
+      <g id="lk3">
+        <rect x="190" y="80" width="50" height="86" rx="8" fill="#F4F2EC" stroke="#94A3B8" stroke-width="2"/>
+        <text x="215" y="100" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F766E">[3]</text>
+        <text x="215" y="132" text-anchor="middle" font-size="16" font-weight="800" fill="#1F2937" class="st on-s3">92</text>
+      </g>
+      <g id="lk4">
+        <rect x="244" y="80" width="50" height="86" rx="8" fill="#F4F2EC" stroke="#94A3B8" stroke-width="2"/>
+        <text x="269" y="100" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F766E">[4]</text>
+        <text x="269" y="132" text-anchor="middle" font-size="16" font-weight="800" fill="#1F2937" class="st on-s3">88</text>
+      </g>
+      <!-- Highlight pointer s4 -->
+      <g class="st on-s4">
+        <polygon points="161,172 153,186 169,186" fill="#0F766E"/>
+        <rect x="74" y="190" width="174" height="36" rx="9" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.8"/>
+        <text x="161" y="212" text-anchor="middle" font-size="12" font-weight="700" fill="#115E59">nilai[2] = 78 (siswa ke-3)</text>
+      </g>
+    `,
+    onStep: (s, svg) => {
+      const r = svg.querySelector('#lk2Rect');
+      if (r) {
+        r.setAttribute('fill', s === 4 ? '#CCFBF1' : '#F4F2EC');
+        r.setAttribute('stroke', s === 4 ? '#0F766E' : '#94A3B8');
+        r.setAttribute('stroke-width', s === 4 ? '3' : '2');
+      }
+    },
+    codeTitle: '🧩 Notasi Array',
+    code: 'nilai ← [85, 90, 78, 92, 88]\nTULIS nilai[0]   // hasil: 85 (pertama)\nTULIS nilai[2]   // hasil: 78 (ketiga)\nTULIS nilai[4]   // hasil: 88 (terakhir)',
+    core: '<b>Inti konsep:</b> Jumlah elemen array adalah <code>5</code>, tetapi indeksnya adalah <code>0</code> sampai <code>4</code> (n − 1).',
+    rel: [
+      ['Loker berjajar', 'Elemen array tersimpan berurutan di memori.'],
+      ['Nomor pintu 0..4', 'Indeks array pada banyak bahasa dimulai dari 0.'],
+      ['Buka loker [2]', 'Data dapat dibaca cepat tanpa membuka loker sebelumnya.']
+    ]
+  });
+
+  // ── 3. Bab 2: Pembuat Teh Manis (Animasi Utama) ──
+  mountStepAnim('anim_teh', {
+    page: 'bab2',
+    badge: '🎬 Animasi Utama · Bab 2',
+    title: 'Pembuat Teh Manis: Memahami 5 Ciri Algoritma',
+    subtitle: 'Setiap langkah menyeduh teh manis menggambarkan masukan, instruksi yang jelas, perulangan yang berakhir, dan keluaran.',
+    viewBox: '0 0 320 260',
+    intervalMs: 3200,
+    steps: [
+      { t: 'Siapkan gelas & bahan (Input)', d: 'Gelas kosong, air panas, 1 kantong teh celup, dan 1 sendok gula disiapkan. Ini adalah masukan (input) algoritma.' },
+      { t: 'Tuang air panas', d: 'Air panas dituangkan ke dalam gelas hingga terisi. Uap hangat mulai muncul dari permukaan gelas.' },
+      { t: 'Masukkan teh celup', d: 'Kantong teh dicelupkan ke air panas. Warna air perlahan berubah cokelat keemasan.' },
+      { t: 'Tambah 1 sendok gula (Jelas!)', d: 'Instruksi ditulis pasti: “Tambah 1 sendok gula”, bukan “tambah secukupnya”, agar hasilnya selalu konsisten.' },
+      { t: 'Aduk sampai larut & sajikan', d: 'Sendok mengaduk berulang dan BERHENTI saat gula sudah larut. Teh manis siap disajikan (Output)!' }
+    ],
+    svg: `
+      <defs>
+        <clipPath id="tehCupClip">
+          <rect x="116" y="106" width="88" height="104" rx="8"/>
+        </clipPath>
+      </defs>
+      <!-- Table -->
+      <rect x="44" y="214" width="232" height="12" rx="6" fill="#CBD5E1"/>
+      <ellipse cx="160" cy="214" rx="62" ry="6" fill="#94A3B8" opacity="0.28"/>
+
+      <!-- Steam (s2+) -->
+      <g class="st on-s2">
+        <path class="steam-line" d="M140 94 Q134 80 142 66" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+        <path class="steam-line d2" d="M160 92 Q166 76 158 60" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+        <path class="steam-line d3" d="M180 94 Q174 80 182 66" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+      </g>
+
+      <!-- Pour stream (only s2) -->
+      <g class="st on-s2 only-s2">
+        <rect x="155" y="26" width="10" height="106" rx="5" fill="#93C5FD" class="tea-pour"/>
+        <rect x="128" y="16" width="64" height="18" rx="6" fill="#475569"/>
+        <text x="160" y="29" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">Air Panas</text>
+      </g>
+
+      <!-- Liquid inside glass -->
+      <g clip-path="url(#tehCupClip)">
+        <rect id="tehWater" x="114" y="118" width="92" height="94" fill="#D9ECF6"/>
+        <!-- Teabag -->
+        <g id="tehBag">
+          <line x1="176" y1="86" x2="176" y2="150" stroke="#78350F" stroke-width="1.6"/>
+          <rect x="164" y="148" width="24" height="28" rx="3" fill="#B45309" stroke="#78350F" stroke-width="1.5"/>
+          <rect x="169" y="153" width="14" height="18" rx="2" fill="#D97706" opacity="0.55"/>
+        </g>
+        <!-- Sugar crystals -->
+        <g id="tehSugar">
+          <rect x="130" y="192" width="7" height="7" rx="1.5" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <rect x="142" y="196" width="7" height="7" rx="1.5" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <rect x="154" y="193" width="7" height="7" rx="1.5" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <rect x="166" y="198" width="7" height="7" rx="1.5" fill="#FFFFFF" stroke="#CBD5E1"/>
+        </g>
+      </g>
+
+      <!-- Spoon (s5) -->
+      <g class="st on-s5 tea-spoon">
+        <line x1="160" y1="68" x2="160" y2="196" stroke="#64748B" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="160" cy="196" rx="10" ry="5" fill="#475569"/>
+      </g>
+
+      <!-- Sugar spoon drop (only s4) -->
+      <g class="st on-s4 only-s4">
+        <rect x="92" y="42" width="136" height="24" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+        <text x="160" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="#92400E">+ 1 sendok gula (pasti!)</text>
+        <circle cx="146" cy="82" r="3.5" fill="#FFFFFF" stroke="#94A3B8"/>
+        <circle cx="160" cy="90" r="3.5" fill="#FFFFFF" stroke="#94A3B8"/>
+        <circle cx="172" cy="78" r="3.5" fill="#FFFFFF" stroke="#94A3B8"/>
+      </g>
+
+      <!-- Glass outline & handle -->
+      <path d="M206 124 Q236 124 236 154 Q236 184 206 184" fill="none" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+      <rect x="114" y="104" width="92" height="108" rx="10" fill="none" stroke="#334155" stroke-width="4.5"/>
+      <!-- Reflection highlight -->
+      <rect x="124" y="114" width="8" height="86" rx="4" fill="#FFFFFF" opacity="0.35"/>
+
+      <!-- Bottom status label -->
+      <g class="st on-s1 only-s1">
+        <text x="160" y="244" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0F766E">Input: gelas, air panas, teh celup, 1 sendok gula</text>
+      </g>
+      <g class="st on-s5">
+        <rect x="86" y="229" width="148" height="24" rx="12" fill="#16A34A"/>
+        <text x="160" y="245" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">✓ Output: Teh manis siap!</text>
+      </g>
+    `,
+    codeTitle: '🧩 Algoritma / Pseudocode Teh Manis',
+    code: 'MULAI\n  SIAPKAN gelas, air_panas, teh_celup, gula ← 1_sendok\n  TUANG air_panas ke dalam gelas\n  MASUKKAN teh_celup\n  TAMBAH gula  // jelas: 1 sendok\n  SELAMA gula belum larut\n    ADUK isi gelas\n  AKHIR SELAMA\n  SAJIKAN teh_manis\nSELESAI',
+    core: '<b>Inti konsep:</b> Algoritma yang baik memiliki <b>masukan</b>, <b>langkah yang jelas</b>, <b>kondisi berhenti</b> (tidak mengaduk selamanya), <b>dapat dikerjakan</b>, dan menghasilkan <b>keluaran</b>.',
+    rel: [
+      ['Input (bahan)', 'Data awal yang dibutuhkan sebelum proses dimulai.'],
+      ['“1 sendok gula”', 'Langkah harus jelas dan terukur, tidak boleh ambigu (“secukupnya”).'],
+      ['SELAMA gula belum larut', 'Contoh perulangan dengan kondisi berhenti agar algoritma berakhir.'],
+      ['Teh manis tersaji', 'Keluaran (output) sesuai tujuan algoritma.']
+    ]
+  });
+
+  // ── 4. Bab 2: Pencarian Biner (Kamus di Tengah) ──
+  mountStepAnim('anim_binsearch', {
+    page: 'bab2',
+    badge: '🎬 Animasi Analogi · Bab 2',
+    title: 'Membuka Kamus di Tengah: Pencarian Biner (Target 47)',
+    subtitle: 'Data wajib terurut. Setiap kali memeriksa nilai tengah, separuh area yang tidak mungkin langsung dibuang.',
+    viewBox: '0 0 320 260',
+    steps: [
+      { t: 'Data terurut (9 angka)', d: 'Kita ingin mencari angka 47 pada larik terurut: 4, 9, 15, 22, 28, 33, 47, 51, 60.' },
+      { t: 'Pemeriksaan 1: nilai tengah', d: 'Seperti membuka kamus tepat di tengah, kita periksa indeks [4] yaitu 28. Apakah 47 lebih besar dari 28? Ya!' },
+      { t: 'Buang separuh kiri', d: 'Karena 47 > 28 dan data sudah terurut, mustahil 47 ada di kiri. Lima angka (4..28) langsung dibuang sekaligus.' },
+      { t: 'Pemeriksaan 2: ketemu!', d: 'Di sisa kanan [33, 47, 51, 60], kita periksa 47. Langsung ketemu hanya dalam 2 langkah (berurutan butuh 7 langkah!).' }
+    ],
+    svg: `
+      <rect x="14" y="14" width="292" height="232" rx="14" fill="#FFFFFF" stroke="#D9E5EE"/>
+      <text x="160" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2937">Cari angka: 47 (data terurut)</text>
+      <text x="160" y="59" text-anchor="middle" font-size="11" fill="#6B7280" id="bsHint">Biner memeriksa bagian tengah lalu membelah dua</text>
+      <g id="bsCells"></g>
+      <g class="st on-s2 only-s2">
+        <rect x="44" y="156" width="232" height="36" rx="9" fill="#FEF3C7" stroke="#D97706"/>
+        <text x="160" y="178" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400E">Cek tengah = 28 → 47 &gt; 28 (cari kanan)</text>
+      </g>
+      <g class="st on-s3 only-s3">
+        <rect x="34" y="156" width="252" height="36" rx="9" fill="#E0F2FE" stroke="#0284C7"/>
+        <text x="160" y="178" text-anchor="middle" font-size="11.5" font-weight="700" fill="#075985">Separuh kiri dibuang · sisa [33, 47, 51, 60]</text>
+      </g>
+      <g class="st on-s4">
+        <rect x="34" y="156" width="252" height="40" rx="10" fill="#F0FDFA" stroke="#16A34A" stroke-width="2"/>
+        <text x="160" y="180" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">✓ Ketemu 47! (Biner: 2× vs Berurutan: 7×)</text>
+      </g>
+      <text x="160" y="222" text-anchor="middle" font-size="10.5" fill="#6B7280">Perbandingan efisiensi pada contoh buku pegangan</text>
+    `,
+    onStep: (s, svg) => {
+      const vals = [4, 9, 15, 22, 28, 33, 47, 51, 60];
+      const g = svg.querySelector('#bsCells');
+      if (!g) return;
+      g.innerHTML = vals.map((v, i) => {
+        const x = 23 + i * 30.5;
+        let fill = '#F4F2EC', stroke = '#94A3B8', op = '1', tcol = '#1F2937';
+        if (s === 2 && i === 4) { fill = '#FEF3C7'; stroke = '#D97706'; }
+        if (s >= 3 && i <= 4) { op = '0.28'; fill = '#E5E7EB'; stroke = '#CBD5E1'; }
+        if (s === 4 && i === 6) { fill = '#DCFCE7'; stroke = '#16A34A'; tcol = '#166534'; }
+        return `<g opacity="${op}">
+          <rect x="${x}" y="90" width="27" height="42" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="${(s===2&&i===4)||(s===4&&i===6)?'2.5':'1.5'}"/>
+          <text x="${x+13.5}" y="116" text-anchor="middle" font-size="11.5" font-weight="700" fill="${tcol}">${v}</text>
+          <text x="${x+13.5}" y="144" text-anchor="middle" font-size="8.5" fill="#6B7280">[${i}]</text>
+        </g>`;
+      }).join('');
+    },
+    codeTitle: '🧩 Perbandingan Hasil',
+    code: 'Data: [4, 9, 15, 22, 28, 33, 47, 51, 60], target = 47\n• Berurutan : 4 → 9 → 15 → 22 → 28 → 33 → 47 (7 langkah)\n• Biner     : tengah 28 → kanan 47 (2 langkah)',
+    core: '<b>Inti konsep:</b> Pencarian biner jauh lebih cepat pada data yang besar, dengan satu syarat mutlak: <b>data harus sudah terurut</b>.',
+    rel: [
+      ['Buka kamus di tengah', 'Memeriksa indeks tengah dari rentang data aktif.'],
+      ['Buang separuh halaman', 'Memangkas ruang pencarian 50% di setiap perbandingan.'],
+      ['Berurutan = sandal masjid', 'Harus melihat satu per satu jika datanya acak.']
+    ]
+  });
+
+  // ── 5. Bab 2: Bubble Sort (5, 2, 4, 1) ──
+  mountStepAnim('anim_bubble', {
+    page: 'bab2',
+    badge: '🎬 Animasi Analogi · Bab 2',
+    title: 'Gelembung Naik: Bubble Sort pada [5, 2, 4, 1]',
+    subtitle: 'Dua angka bersebelahan yang salah urutan ditukar hingga angka terbesar “mengapung” ke ujung kanan.',
+    viewBox: '0 0 320 260',
+    steps: [
+      { t: 'Kondisi awal (acak)', d: 'Urutan awal adalah 5, 2, 4, 1. Kita akan mengurutkannya dari terkecil ke terbesar.' },
+      { t: 'Putaran 1 selesai', d: '5 bertukar dengan 2, lalu 4, lalu 1. Gelembung terbesar (5) naik ke paling kanan: [2, 4, 1, 5].' },
+      { t: 'Putaran 2 selesai', d: 'Bagian kiri diperiksa kembali: 4 bertukar dengan 1 sehingga menempati posisi kedua dari kanan: [2, 1, 4, 5].' },
+      { t: 'Putaran 3 selesai (rapi!)', d: '2 bertukar dengan 1. Seluruh angka kini sudah urut dari kecil ke besar: [1, 2, 4, 5].' }
+    ],
+    svg: `
+      <rect x="14" y="14" width="292" height="232" rx="14" fill="#FFFFFF" stroke="#D9E5EE"/>
+      <text x="160" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2937">Bubble Sort: Mengurutkan Naik</text>
+      <text x="160" y="60" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0F766E" id="bbStatus">Awal: [5, 2, 4, 1]</text>
+      <line x1="40" y1="204" x2="280" y2="204" stroke="#CBD5E1" stroke-width="2"/>
+      <g id="bbBars"></g>
+      <text x="160" y="228" text-anchor="middle" font-size="10.5" fill="#6B7280">Angka hijau sudah berada di posisi akhirnya</text>
+    `,
+    onStep: (s, svg) => {
+      const states = [
+        { arr: [5, 2, 4, 1], locked: 4, lbl: 'Awal: [5, 2, 4, 1]' },
+        { arr: [2, 4, 1, 5], locked: 3, lbl: 'Putaran 1 → [2, 4, 1, 5]' },
+        { arr: [2, 1, 4, 5], locked: 2, lbl: 'Putaran 2 → [2, 1, 4, 5]' },
+        { arr: [1, 2, 4, 5], locked: 0, lbl: 'Putaran 3 → [1, 2, 4, 5] (Rapi!)' }
+      ];
+      const st = states[Math.min(s, 3)];
+      const lbl = svg.querySelector('#bbStatus');
+      if (lbl) lbl.textContent = st.lbl;
+      const g = svg.querySelector('#bbBars');
+      if (!g) return;
+      g.innerHTML = st.arr.map((v, i) => {
+        const h = v * 23;
+        const x = 62 + i * 52;
+        const y = 202 - h;
+        const isLocked = i >= st.locked;
+        const fill = isLocked ? '#16A34A' : '#0F766E';
+        return `<g>
+          <rect x="${x}" y="${y}" width="38" height="${h}" rx="7" fill="${fill}" opacity="${isLocked ? '0.95' : '0.82'}"/>
+          <text x="${x + 19}" y="${y - 7}" text-anchor="middle" font-size="14" font-weight="800" fill="#1F2937">${v}</text>
+        </g>`;
+      }).join('');
+    },
+    codeTitle: '🧩 Jejak Putaran Bubble Sort',
+    code: 'Awal      : 5, 2, 4, 1\nPutaran 1 : 2, 4, 1, 5   (5 terkunci)\nPutaran 2 : 2, 1, 4, 5   (4, 5 terkunci)\nPutaran 3 : 1, 2, 4, 5   (selesai)',
+    core: '<b>Inti konsep:</b> Di setiap putaran bubble sort, elemen terbesar di bagian yang belum rapi selalu pindah ke posisi paling kanan.',
+    rel: [
+      ['Tukar bersebelahan', 'Hanya membandingkan dua tetangga sekaligus (kiri vs kanan).'],
+      ['Gelembung ke permukaan', 'Nilai paling besar perlahan naik ke ujung kanan setiap putaran.']
+    ]
+  });
+
+  // ── 6. Bab 3: Dapur Von Neumann (IPO & Siklus CPU) ──
+  mountStepAnim('anim_vonneumann', {
+    page: 'bab3',
+    badge: '🎬 Animasi Analogi · Bab 3',
+    title: 'Dapur Von Neumann: Alur Input–Process–Output',
+    subtitle: 'Program dan data tinggal di memori yang sama, lalu diambil, diterjemahkan, dan dijalankan oleh CPU.',
+    viewBox: '0 0 320 260',
+    steps: [
+      { t: 'Input (pintu bahan masuk)', d: 'Data dan perintah masuk lewat perangkat input seperti papan ketik atau kamera.' },
+      { t: 'RAM (meja dapur sementara)', d: 'Program dan data yang sedang dipakai diletakkan sementara di RAM (hilang saat listrik mati).' },
+      { t: 'CU (kepala dapur)', d: 'Unit Kendali mengambil instruksi dari memori dan menerjemahkannya agar urutan kerja rapi.' },
+      { t: 'ALU (alat timbang & hitung)', d: 'Unit Aritmetika Logika menghitung angka dan membandingkan syarat (dibantu register super cepat).' },
+      { t: 'Output (meja saji)', d: 'Hasil pengolahan dikirim ke layar monitor atau printer agar bisa dilihat pengguna.' }
+    ],
+    svg: `
+      <rect x="14" y="14" width="292" height="232" rx="14" fill="#FFFFFF" stroke="#D9E5EE"/>
+      <text x="160" y="38" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1F2937">Arsitektur Von Neumann</text>
+      <!-- CPU Frame -->
+      <rect x="108" y="64" width="104" height="106" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-dasharray="4 3"/>
+      <text x="160" y="79" text-anchor="middle" font-size="10" font-weight="700" fill="#64748B">CPU (Koki)</text>
+
+      <!-- Input -->
+      <rect id="vnInput" class="vn-box" x="26" y="92" width="60" height="52" rx="9" fill="#F4F2EC" stroke="#94A3B8" stroke-width="1.8"/>
+      <text x="56" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2937">INPUT</text>
+      <text x="56" y="131" text-anchor="middle" font-size="9" fill="#6B7280">Keyboard</text>
+
+      <!-- CU -->
+      <rect id="vnCu" class="vn-box" x="118" y="88" width="84" height="32" rx="7" fill="#F4F2EC" stroke="#94A3B8" stroke-width="1.8"/>
+      <text x="160" y="108" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F2937">CU (Kendali)</text>
+
+      <!-- ALU -->
+      <rect id="vnAlu" class="vn-box" x="118" y="128" width="84" height="32" rx="7" fill="#F4F2EC" stroke="#94A3B8" stroke-width="1.8"/>
+      <text x="160" y="148" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F2937">ALU (Hitung)</text>
+
+      <!-- Output -->
+      <rect id="vnOut" class="vn-box" x="234" y="92" width="60" height="52" rx="9" fill="#F4F2EC" stroke="#94A3B8" stroke-width="1.8"/>
+      <text x="264" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2937">OUTPUT</text>
+      <text x="264" y="131" text-anchor="middle" font-size="9" fill="#6B7280">Monitor</text>
+
+      <!-- RAM & SSD -->
+      <rect id="vnRam" class="vn-box" x="62" y="190" width="96" height="40" rx="8" fill="#F4F2EC" stroke="#94A3B8" stroke-width="1.8"/>
+      <text x="110" y="209" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2937">RAM</text>
+      <text x="110" y="222" text-anchor="middle" font-size="9" fill="#6B7280">Sementara</text>
+
+      <rect x="174" y="190" width="96" height="40" rx="8" fill="#F4F2EC" stroke="#CBD5E1" stroke-width="1.6"/>
+      <text x="222" y="209" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">SSD / HDD</text>
+      <text x="222" y="222" text-anchor="middle" font-size="9" fill="#6B7280">Gudang tetap</text>
+
+      <!-- Connecting arrows -->
+      <line x1="86" y1="118" x2="108" y2="118" stroke="#0F766E" stroke-width="2" class="dash-flow"/>
+      <line x1="212" y1="118" x2="234" y2="118" stroke="#0F766E" stroke-width="2" class="dash-flow"/>
+      <line x1="138" y1="170" x2="122" y2="190" stroke="#0F766E" stroke-width="2" class="dash-flow"/>
+      <line x1="184" y1="170" x2="206" y2="190" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="3 3"/>
+    `,
+    codeTitle: '🧩 Siklus Kerja CPU',
+    code: '1. FETCH   → Ambil instruksi dari RAM\n2. DECODE  → CU menerjemahkan perintah\n3. EXECUTE → ALU menghitung / membandingkan\n4. OUTPUT  → Kirim hasil ke layar / simpan ke SSD',
+    core: '<b>Inti konsep:</b> CPU dan memori bekerja terus-menerus dalam siklus ambil → terjemahkan → jalankan.',
+    rel: [
+      ['Pintu bahan / Meja saji', 'Perangkat Input dan Output.'],
+      ['Meja dapur (RAM)', 'Cepat dan sementara; hilang saat listrik mati.'],
+      ['Gudang (SSD/HDD)', 'Menyimpan data jangka panjang walau komputer mati.'],
+      ['Kepala dapur / Alat hitung', 'CU mengatur urutan; ALU menghitung dan membandingkan.']
+    ]
+  });
+
+  // ── 7. Bab 3: Sakelar Biner 13 → 1101 ──
+  mountStepAnim('anim_biner', {
+    page: 'bab3',
+    badge: '🎬 Animasi Pengayaan · Bab 3',
+    title: 'Sakelar Biner: Membentuk Angka 13 Menjadi 1101',
+    subtitle: 'Setiap sakelar bernilai dua kali lipat dari kanan ke kiri (1, 2, 4, 8). Nyalakan yang diperlukan hingga jumlahnya 13.',
+    viewBox: '0 0 320 260',
+    steps: [
+      { t: 'Semua sakelar mati (0000)', d: 'Empat sakelar memiliki bobot 8, 4, 2, dan 1. Saat semua mati (0), total nilainya 0.' },
+      { t: 'Nyalakan sakelar 8', d: 'Apakah 8 ≤ 13? Ya! Nyalakan bit paling kiri menjadi 1 → biner sementara 1000 (sisa yang dicari: 13 − 8 = 5).' },
+      { t: 'Nyalakan sakelar 4', d: 'Apakah 4 ≤ 5? Ya! Nyalakan bit kedua menjadi 1 → 1100 (sisa: 5 − 4 = 1).' },
+      { t: 'Matikan 2, nyalakan 1', d: '2 terlalu besar untuk sisa 1 (biarkan 0). Nyalakan bit terakhir 1 → hasil akhir 1101 (8 + 4 + 0 + 1 = 13)!' }
+    ],
+    svg: `
+      <rect x="14" y="14" width="292" height="232" rx="14" fill="#FFFFFF" stroke="#D9E5EE"/>
+      <text x="160" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2937">Target Desimal: 13</text>
+      <text x="160" y="59" text-anchor="middle" font-size="11" fill="#6B7280">1 = Nyala (ambil) · 0 = Mati (lewatkan)</text>
+      <g id="swRow"></g>
+      <rect x="38" y="182" width="244" height="44" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.6"/>
+      <text x="160" y="201" text-anchor="middle" font-size="13" font-weight="800" fill="#115E59" id="swBinTxt">Biner: 0000</text>
+      <text x="160" y="218" text-anchor="middle" font-size="11" fill="#4B5563" id="swSumTxt">Total: 0</text>
+    `,
+    onStep: (s, svg) => {
+      const bitsPerStep = [
+        [0, 0, 0, 0],
+        [1, 0, 0, 0],
+        [1, 1, 0, 0],
+        [1, 1, 0, 1]
+      ];
+      const weights = [8, 4, 2, 1];
+      const bits = bitsPerStep[Math.min(s, 3)];
+      const g = svg.querySelector('#swRow');
+      if (g) {
+        g.innerHTML = weights.map((w, i) => {
+          const on = bits[i] === 1;
+          const x = 38 + i * 64;
+          return `<g>
+            <rect class="sw-card" x="${x}" y="80" width="52" height="86" rx="10" fill="${on ? '#0F766E' : '#F4F2EC'}" stroke="${on ? '#115E59' : '#94A3B8'}" stroke-width="2"/>
+            <text x="${x+26}" y="100" text-anchor="middle" font-size="11" font-weight="700" fill="${on ? '#CCFBF1' : '#6B7280'}">bobot ${w}</text>
+            <rect x="${x+13}" y="110" width="26" height="22" rx="11" fill="${on ? '#115E59' : '#CBD5E1'}"/>
+            <circle cx="${on ? x+29 : x+23}" cy="121" r="8" fill="#FFFFFF"/>
+            <text x="${x+26}" y="154" text-anchor="middle" font-size="18" font-weight="800" fill="${on ? '#FFFFFF' : '#64748B'}">${bits[i]}</text>
+          </g>`;
+        }).join('');
+      }
+      const sum = weights.reduce((acc, w, i) => acc + (bits[i] ? w : 0), 0);
+      const parts = weights.map((w, i) => bits[i] ? w : 0).join(' + ');
+      const bEl = svg.querySelector('#swBinTxt');
+      const sEl = svg.querySelector('#swSumTxt');
+      if (bEl) bEl.textContent = `Biner: ${bits.join('')}`;
+      if (sEl) sEl.textContent = `Total: ${parts} = ${sum}`;
+    },
+    codeTitle: '🧩 Pembuktian Konversi',
+    code: '13 = 8 + 4 + 0 + 1\n   = (1×8) + (1×4) + (0×2) + (1×1)\n   = 1101 (biner)',
+    core: '<b>Inti konsep:</b> Semua teks, gambar, suara, dan angka di komputer pada dasarnya direpresentasikan lewat kombinasi sakelar <code>0</code> dan <code>1</code>.',
+    rel: [
+      ['Sakelar mati / nyala', 'Dua kondisi listrik: 0 dan 1 (bit).'],
+      ['Pecahan uang 8, 4, 2, 1', 'Setiap posisi bit memiliki bobot pangkat dua.']
+    ]
+  });
+
+  // ── Lab 1: Kualitas Data ──
+  const initialRows = [
+    { no: 1, nama: 'Alya Rahma', kelas: 'X-A', nilai: '88', issue: null },
+    { no: 2, nama: 'Budi Santoso', kelas: '(kosong)', nilai: '82', issue: 'incomplete', fixField: 'kelas', fixVal: 'X-A', note: 'Tidak lengkap → dilengkapi dari absen resmi' },
+    { no: 3, nama: 'Citra Dewi', kelas: 'XA', nilai: '91', issue: 'inconsistent', fixField: 'kelas', fixVal: 'X-A', note: 'Tidak konsisten → format diseragamkan ke X-A' },
+    { no: 4, nama: 'Alya Rahma', kelas: 'X-A', nilai: '88', issue: 'duplicate', fixField: 'remove', fixVal: '(dihapus)', note: 'Ganda → baris salinan dihapus' },
+    { no: 5, nama: 'Dimas Pratama', kelas: 'X-A', nilai: '850', issue: 'inaccurate', fixField: 'nilai', fixVal: '85', note: 'Tidak akurat → diperiksa ulang (skala 0–100)' }
+  ];
+  let qRows = [];
+  function resetQualityLab() {
+    qRows = initialRows.map(r => ({ ...r, fixed: false }));
+    renderQualityLab();
+  }
+  function renderQualityLab() {
+    const tb = document.getElementById('qualityBody');
+    if (!tb) return;
+    tb.innerHTML = qRows.map((r, i) => {
+      if (r.fixed && r.fixField === 'remove') {
+        return `<tr style="opacity:.48;text-decoration:line-through"><td>${r.no}</td><td>${r.nama}</td><td>${r.kelas}</td><td>${r.nilai}</td><td class="fixed-cell">Dihapus (ganda)</td></tr>`;
+      }
+      const clsBad = !r.fixed && r.fixField === 'kelas';
+      const valBad = !r.fixed && r.fixField === 'nilai';
+      const rowBad = !r.fixed && r.fixField === 'remove';
+      const statusTxt = !r.issue ? '✔ Bersih' : (r.fixed ? `✔ ${r.note}` : 'Klik sel merah untuk perbaiki');
+      return `<tr>
+        <td>${r.no}</td>
+        <td class="${rowBad ? 'bad-cell' : ''}" ${rowBad ? `data-fix="${i}"` : ''}>${r.nama}</td>
+        <td class="${clsBad ? 'bad-cell' : (r.fixed && r.fixField === 'kelas' ? 'fixed-cell' : '')}" ${clsBad ? `data-fix="${i}"` : ''}>${r.fixed && r.fixField === 'kelas' ? r.fixVal : r.kelas}</td>
+        <td class="${valBad ? 'bad-cell' : (r.fixed && r.fixField === 'nilai' ? 'fixed-cell' : '')}" ${valBad ? `data-fix="${i}"` : ''}>${r.fixed && r.fixField === 'nilai' ? r.fixVal : r.nilai}</td>
+        <td class="small" style="${r.fixed ? 'color:#166534;font-weight:600' : ''}">${statusTxt}</td>
+      </tr>`;
+    }).join('');
+    const left = qRows.filter(r => r.issue && !r.fixed).length;
+    const st = document.getElementById('qualityStatus');
+    if (st) st.textContent = left ? `Masalah tersisa: ${left} dari 4` : '✔ Semua 4 masalah kualitas data sudah diperbaiki!';
+  }
+  const qBody = document.getElementById('qualityBody');
+  if (qBody) {
+    qBody.addEventListener('click', e => {
+      const td = e.target.closest('[data-fix]');
+      if (!td) return;
+      qRows[Number(td.dataset.fix)].fixed = true;
+      renderQualityLab();
+    });
+  }
+  document.getElementById('qualityReset')?.addEventListener('click', resetQualityLab);
+  resetQualityLab();
+
+  // ── Lab 2A: Perbandingan Pencarian ──
+  const SEARCH_DATA = [4, 9, 15, 22, 28, 33, 47, 51, 60];
+  function runSearchCompare() {
+    const target = Number(document.getElementById('searchTarget').value);
+    const linChecked = [];
+    for (let i = 0; i < SEARCH_DATA.length; i++) {
+      linChecked.push(i);
+      if (SEARCH_DATA[i] === target) break;
+    }
+    const binChecked = [];
+    let lo = 0, hi = SEARCH_DATA.length - 1, binElim = new Set();
+    while (lo <= hi) {
+      const mid = Math.floor((lo + hi) / 2);
+      binChecked.push(mid);
+      if (SEARCH_DATA[mid] === target) break;
+      if (SEARCH_DATA[mid] < target) {
+        for (let k = lo; k <= mid; k++) binElim.add(k);
+        lo = mid + 1;
+      } else {
+        for (let k = mid; k <= hi; k++) binElim.add(k);
+        hi = mid - 1;
+      }
+    }
+    const linRow = document.getElementById('linRow');
+    const binRow = document.getElementById('binRow');
+    linRow.innerHTML = SEARCH_DATA.map((n, i) => {
+      const cls = n === target ? 'found' : (linChecked.includes(i) ? 'checked' : '');
+      return `<div class="arr-cell ${cls}"><span class="idx">[${i}]</span><span class="num">${n}</span></div>`;
+    }).join('');
+    binRow.innerHTML = SEARCH_DATA.map((n, i) => {
+      const cls = n === target ? 'found' : (binChecked.includes(i) ? 'checked' : (binElim.has(i) ? 'eliminated' : ''));
+      return `<div class="arr-cell ${cls}"><span class="idx">[${i}]</span><span class="num">${n}</span></div>`;
+    }).join('');
+    document.getElementById('linCount').textContent = `${linChecked.length} kali pemeriksaan`;
+    document.getElementById('binCount').textContent = `${binChecked.length} kali pemeriksaan`;
+    document.getElementById('searchSummary').textContent =
+      `Mencari ${target}: Biner memeriksa indeks [${binChecked.join(', ')}] (${binChecked.length}×), sedangkan Berurutan memeriksa [${linChecked.join(', ')}] (${linChecked.length}×).`;
+  }
+  document.getElementById('runSearchBtn')?.addEventListener('click', runSearchCompare);
+  runSearchCompare();
+
+  // ── Lab 2B: Tracing Perulangan ──
+  function runTrace() {
+    const inp = document.getElementById('traceN');
+    const n = Math.max(1, Math.min(10, Number(inp.value) || 5));
+    inp.value = n;
+    let total = 0;
+    const rows = [];
+    for (let i = 1; i <= n; i++) {
+      const prev = total;
+      total += i;
+      rows.push(`<tr><td><code>${i}</code></td><td><code>${prev} + ${i}</code></td><td><b>${total}</b></td></tr>`);
+    }
+    document.getElementById('traceBody').innerHTML = rows.join('');
+  }
+  document.getElementById('runTraceBtn')?.addEventListener('click', runTrace);
+  runTrace();
+
+  // ── Lab 3: Sakelar Biner 8-bit ──
+  const BIT_WEIGHTS = [128, 64, 32, 16, 8, 4, 2, 1];
+  let binVal = 13;
+  function renderBinaryLab() {
+    const grid = document.getElementById('bitGrid');
+    if (!grid) return;
+    const bits = BIT_WEIGHTS.map(w => (binVal & w) ? 1 : 0);
+    grid.innerHTML = BIT_WEIGHTS.map((w, i) => `
+      <button type="button" class="bit-btn ${bits[i] ? 'on' : ''}" data-bit="${w}">
+        <span class="bit-val">${bits[i]}</span>
+        <span class="bit-wt">${w}</span>
+      </button>
+    `).join('');
+    const full = bits.join('');
+    const short = full.replace(/^0+/, '') || '0';
+    const parts = BIT_WEIGHTS.filter((w, i) => bits[i]);
+    document.getElementById('binFull').textContent = full;
+    document.getElementById('binShort').textContent = short;
+    document.getElementById('binCalc').textContent = parts.length ? `${parts.join(' + ')} = ${binVal}` : '0';
+    document.getElementById('decInput').value = binVal;
+  }
+  window.setBinaryValue = function (v) {
+    binVal = Math.max(0, Math.min(255, Number(v) || 0));
+    renderBinaryLab();
+  };
+  document.getElementById('bitGrid')?.addEventListener('click', e => {
+    const btn = e.target.closest('[data-bit]');
+    if (!btn) return;
+    binVal ^= Number(btn.dataset.bit);
+    renderBinaryLab();
+  });
+  document.getElementById('applyDecBtn')?.addEventListener('click', () => {
+    setBinaryValue(document.getElementById('decInput').value);
+  });
+  renderBinaryLab();
+
+  // ── Evaluasi: Kuis Cepat 8 Soal ──
+  initQuiz('m1quiz', [
+    {
+      q: 'Menghitung jumlah tempat sampah di kantin tanpa memedulikan warna dindingnya merupakan contoh penerapan...',
+      opts: ['Dekomposisi', 'Pengenalan pola', 'Abstraksi', 'Algoritma'],
+      ans: 2,
+      exp: 'Abstraksi menyaring informasi yang penting saja dan mengabaikan detail yang tidak relevan dengan penyelesaian masalah.'
+    },
+    {
+      q: 'Dalam banyak bahasa pemrograman, jika terdapat array berisi 5 nilai siswa, nomor posisi (indeks) untuk nilai siswa pertama adalah...',
+      opts: ['1', '0', '-1', '5'],
+      ans: 1,
+      exp: 'Indeks array umumnya dimulai dari 0, sehingga 5 elemen berada pada posisi 0, 1, 2, 3, dan 4.'
+    },
+    {
+      q: 'Catatan kelas yang bercampur antara “X-A”, “XA”, dan “10A” menunjukkan masalah kualitas data berupa...',
+      opts: ['Tidak lengkap', 'Tidak konsisten', 'Ganda', 'Tidak akurat'],
+      ans: 1,
+      exp: 'Format penulisan yang berbeda-beda untuk kelas yang sama membuat data tidak konsisten dan sulit diolah.'
+    },
+    {
+      q: 'Syarat wajib agar algoritma pencarian biner dapat bekerja dengan benar adalah...',
+      opts: ['Jumlah data harus ganjil', 'Data harus sudah terurut', 'Nilai terbesar harus di awal', 'Tidak boleh ada angka genap'],
+      ans: 1,
+      exp: 'Pencarian biner membelah data menjadi dua berdasarkan nilai tengah; itu hanya valid jika data telah terurut.'
+    },
+    {
+      q: 'Pada diagram alir (flowchart), simbol belah ketupat digunakan untuk menyatakan...',
+      opts: ['Mulai dan selesai', 'Masukan dan keluaran', 'Proses perhitungan', 'Keputusan (percabangan)'],
+      ans: 3,
+      exp: 'Belah ketupat menandai persimpangan keputusan dengan cabang kondisi seperti Ya/Tidak.'
+    },
+    {
+      q: 'Pada pseudocode diskon belanja, jika total = 60000 dan syarat diskon 10% berlaku untuk total ≥ 50000, berapakah yang dibayar?',
+      opts: ['60000', '54000', '6000', '50000'],
+      ans: 1,
+      exp: 'Diskon = 60000 × 10 / 100 = 6000, sehingga yang harus dibayar adalah 60000 − 6000 = 54000.'
+    },
+    {
+      q: 'Bagian CPU yang khusus melakukan perhitungan matematika dan perbandingan logika adalah...',
+      opts: ['CU (Unit Kendali)', 'ALU (Unit Aritmetika Logika)', 'RAM', 'ROM'],
+      ans: 1,
+      exp: 'ALU menangani operasi hitung dan perbandingan, sedangkan CU mengatur urutan kerja.'
+    },
+    {
+      q: 'Representasi biner dari bilangan desimal 13 adalah...',
+      opts: ['1011', '1100', '1101', '1110'],
+      ans: 2,
+      exp: '13 = 8 + 4 + 0 + 1, sehingga ditulis 1101 dalam bilangan biner.'
+    }
+  ]);
+
+  // ── Evaluasi: 6 Soal Uraian (auto-save localStorage) ──
+  initEssayStorage('m1essay', 'modul1_v2_essay');
+};
+
+</script>
+</body>
+</html>
